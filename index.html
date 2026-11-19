@@ -5,232 +5,360 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard การควบคุมภายใน ปี 2569 | แผนการจัดวางระบบการควบคุมภายในและการประเมินการควบคุมด้วยตนเอง</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('ic-dashboard-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 :root{
-  --navy:#1B1E33; --navy2:#535ACE; --orange:#B7791F; --orange-soft:#FBF0DA;
-  --bg:#F3F4FC; --card:#ffffff; --line:#E3E5F5; --text:#1F2237; --muted:#6B7094;
-  --green:#147C44; --green-bg:#E1F5EA; --amber:#946115; --amber-bg:#FBF0DA;
-  --red:#B23B3B; --red-bg:#FBE3E1; --blue:#4C5FD6; --blue-bg:#EDEFFC;
-  --mint:#EEF0FC; --mint2:#E3E6FA;
-  --shadow:0 10px 26px rgba(40,45,110,.10),0 2px 8px rgba(40,45,110,.06);
-  --shadow-sm:0 4px 14px rgba(40,45,110,.09);
+  --navy:#161A36; --navy2:#4F5BD5; --navy2-hover:#3E49BC; --orange:#B7791F; --orange-soft:#FDF3E1;
+  --bg:#EEF0FA; --shell:#F8F9FE; --card:#FFFFFF; --card-sub:#F6F7FD; --line:#E2E5F3; --line-strong:#CFD4EB;
+  --text:#1C2038; --muted:#646A8A;
+  --green:#127A43; --green-bright:#1EA35B; --green-bg:#E1F6EA; --green-bd:#B4E5C8;
+  --amber:#9A6310; --amber-bg:#FDF3DD; --amber-bd:#F0D69B;
+  --red:#BA3333; --red-bg:#FDE4E3; --red-bd:#F4C0BE;
+  --blue:#3F52CF; --blue-bg:#EBEEFD; --blue-bd:#C3CCF6;
+  --mint:#EEF0FC; --mint2:#E1E5FA;
+  --shadow:0 16px 38px rgba(30,36,96,.10),0 3px 10px rgba(30,36,96,.05);
+  --shadow-sm:0 6px 20px rgba(30,36,96,.06),0 1px 4px rgba(30,36,96,.04);
+  --radius-xl:28px; --radius-lg:20px; --radius-md:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:linear-gradient(160deg,#E7E9FB 0%,#DEE1F7 55%,#D5D8F4 100%)}
-body{font-family:'Sarabun',sans-serif;color:var(--text);font-size:15px;-webkit-font-smoothing:antialiased;min-height:100vh;
-  background:linear-gradient(160deg,#E7E9FB 0%,#DEE1F7 55%,#D5D8F4 100%);
-  background-attachment:fixed;padding:26px 26px 40px;display:flex;justify-content:center}
+html{background:linear-gradient(155deg,#E7EAFB 0%,#DCE0F7 55%,#D2D7F3 100%)}
+body{
+  font-family:'Sarabun',sans-serif;color:var(--text);font-size:15px;-webkit-font-smoothing:antialiased;
+  min-height:100vh;background:linear-gradient(155deg,#E7EAFB 0%,#DCE0F7 55%,#D2D7F3 100%);
+  background-attachment:fixed;padding:22px 22px 36px;display:flex;justify-content:center;
+}
 
-/* ===== App shell: one big rounded card holding the whole dashboard ===== */
-.app-shell{width:100%;max-width:1400px;background:#FDFDFF;border-radius:32px;box-shadow:0 30px 70px rgba(35,40,100,.18)}
-.wrap{max-width:1360px;margin:0 auto;padding:0 28px 40px}
+/* ===== App Shell ===== */
+.app-shell{
+  width:100%;max-width:1420px;background:var(--shell);border-radius:var(--radius-xl);
+  box-shadow:0 28px 68px rgba(28,34,92,.16);border:1px solid rgba(255,255,255,.7);
+}
+.wrap{max-width:1380px;margin:0 auto;padding:22px 28px 38px}
 
-/* ===== Header : clean fintech style ===== */
-header{background:#fff;padding:22px 0 20px;border-bottom:1px solid var(--line);position:sticky;top:26px;z-index:20;border-radius:32px 32px 0 0}
-.hrow{max-width:1360px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
-.htitle h1{font-size:1.22rem;font-weight:700;letter-spacing:.1px;color:var(--navy);line-height:1.35}
-.htitle p{font-size:.85rem;color:var(--muted);margin-top:4px;font-weight:400;letter-spacing:.2px}
-.dept{display:inline-block;font-size:.72rem;font-weight:700;color:var(--navy2);letter-spacing:.4px;margin-bottom:6px;
-  background:var(--mint);padding:3px 12px;border-radius:20px}
-.badge-iso{display:inline-block;background:var(--mint2);border:1px solid #D6D9F5;color:var(--navy2);font-size:.68rem;padding:3px 13px;border-radius:20px;margin-top:10px;font-weight:700;letter-spacing:1px}
-.hbrand{display:flex;align-items:center;gap:16px}
-.hlogo{width:56px;height:56px;border-radius:16px;background:var(--mint);padding:6px;box-shadow:none;flex:none;object-fit:contain}
-.hctrl{display:flex;align-items:center;gap:16px}
-.hctrl label{font-size:.78rem;color:var(--muted);letter-spacing:.2px;font-weight:600}
-select#monthSel{font-family:'Sarabun';font-size:.88rem;font-weight:600;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--mint);color:var(--navy);cursor:pointer;box-shadow:none}
-.asof{font-size:.74rem;color:var(--muted);text-align:right;margin-top:8px;letter-spacing:.2px}
+/* ===== Sticky Executive Header ===== */
+header{
+  background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:18px 0;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;
+  border-radius:var(--radius-xl) var(--radius-xl) 0 0;
+}
+.hrow{max-width:1380px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.hbrand{display:flex;align-items:center;gap:15px;min-width:0}
+.hlogo{width:54px;height:54px;border-radius:15px;background:var(--mint);padding:6px;flex:none;object-fit:contain;border:1px solid var(--line)}
+.htitle{min-width:0}
+.hbadges{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px}
+.dept{display:inline-flex;align-items:center;font-size:.72rem;font-weight:700;color:var(--navy2);background:var(--mint);padding:2px 11px;border-radius:999px;border:1px solid var(--blue-bd)}
+.badge-iso{display:inline-flex;align-items:center;background:var(--amber-bg);border:1px solid var(--amber-bd);color:var(--amber);font-size:.69rem;padding:2px 10px;border-radius:999px;font-weight:700;letter-spacing:.6px}
+.badge-asof{display:inline-flex;align-items:center;gap:5px;background:var(--green-bg);border:1px solid var(--green-bd);color:var(--green);font-size:.7rem;padding:2px 10px;border-radius:999px;font-weight:600}
+.badge-asof::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green-bright)}
+.htitle h1{font-size:1.18rem;font-weight:800;letter-spacing:.1px;color:var(--navy);line-height:1.3}
+.htitle p{font-size:.83rem;color:var(--muted);margin-top:2px;font-weight:400}
 
-/* ===== Dark-mode toggle switch ===== */
-.theme-toggle{display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none;position:relative}
+.hctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ctrl-group{display:flex;align-items:center;gap:8px;background:var(--card-sub);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px}
+.ctrl-group label{font-size:.76rem;color:var(--muted);font-weight:600;white-space:nowrap}
+select#monthSel{
+  font-family:'Sarabun',sans-serif;font-size:.88rem;font-weight:700;padding:6px 14px;
+  border-radius:999px;border:1px solid var(--blue-bd);background:var(--card);color:var(--navy);cursor:pointer;
+  transition:border-color .15s,box-shadow .15s;
+}
+select#monthSel:hover{border-color:var(--navy2)}
+
+.btn-print{
+  display:inline-flex;align-items:center;gap:6px;font-family:'Sarabun',sans-serif;
+  font-size:.82rem;font-weight:700;padding:8px 15px;border-radius:999px;cursor:pointer;
+  background:var(--card);color:var(--navy);border:1px solid var(--line);transition:all .18s;
+}
+.btn-print:hover{background:var(--mint);border-color:var(--blue-bd);color:var(--navy2)}
+.btn-print svg{width:15px;height:15px;flex:none}
+
+/* ===== Dark-mode toggle ===== */
+.theme-toggle{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;position:relative;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
 .theme-toggle input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.tt-track{position:relative;width:44px;height:24px;border-radius:14px;flex:none;
-  background:var(--mint2);border:1px solid var(--line);
-  box-shadow:inset 0 1px 3px rgba(40,45,110,.14);transition:background .25s}
-.tt-thumb{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;
-  background:#fff;
-  box-shadow:0 1px 3px rgba(40,45,110,.3);
-  transition:transform .25s}
+.tt-track{position:relative;width:38px;height:21px;border-radius:14px;flex:none;background:var(--mint2);border:1px solid var(--line);transition:background .25s}
+.tt-thumb{position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(30,36,96,.3);transition:transform .25s}
 .theme-toggle input:checked ~ .tt-track{background:var(--navy2)}
-.theme-toggle input:checked ~ .tt-track .tt-thumb{transform:translateX(20px)}
+.theme-toggle input:checked ~ .tt-track .tt-thumb{transform:translateX(17px)}
 .theme-toggle input:focus-visible ~ .tt-track{outline:2px solid var(--navy2);outline-offset:3px}
-.tt-label{font-size:.76rem;color:var(--muted);font-weight:600;white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.tt-track,.tt-thumb{transition:none}}
+.tt-label{font-size:.76rem;color:var(--muted);font-weight:700;white-space:nowrap}
 
-/* ===== Cards ===== */
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin-bottom:20px;
-  box-shadow:var(--shadow-sm)}
-.card h2{font-size:1rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:10px;letter-spacing:.1px;margin-bottom:4px}
-.card h2::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--navy2);display:inline-block}
-.card .desc{font-size:.78rem;color:var(--muted);margin-bottom:14px}
-.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:24px}
-@media(max-width:980px){.grid2{grid-template-columns:1fr}}
-.chartbox{position:relative;height:330px}
+/* ===== Layer 1: Executive KPI Hero Strip ===== */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+@media(max-width:1120px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.kpi-grid{grid-template-columns:1fr}}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:18px 20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s;
+}
+.kpi:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.kpi.clickable{cursor:pointer}
+.kpi.clickable:hover{border-color:var(--navy2)}
+.kpi-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.kpi-lbl{font-size:.76rem;font-weight:700;color:var(--muted);letter-spacing:.2px;text-transform:none}
+.kpi-val{font-size:1.85rem;font-weight:800;color:var(--navy);line-height:1.15;margin-top:6px;letter-spacing:-.5px}
+.kpi-val small{font-size:.95rem;font-weight:600;color:var(--muted);margin-left:3px}
+.kpi-sub{font-size:.78rem;color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.45}
 
-/* ===== CSA Dashboard mockup-link card ===== */
-.csa-card{align-self:start}
-.csa-mock{display:flex;flex-direction:column;text-decoration:none;color:inherit;
-  border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:box-shadow .2s,transform .2s}
-.csa-mock:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+/* Progress Ring in KPI 1 */
+.ring-wrap{position:relative;width:62px;height:62px;flex:none}
+.ring-wrap svg{width:62px;height:62px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--mint2);stroke-width:6}
+.ring-tgt{fill:none;stroke:var(--amber);stroke-width:6;stroke-linecap:round;opacity:.38;transition:stroke-dashoffset .55s ease}
+.ring-act{fill:none;stroke:var(--green-bright);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .55s ease}
+.ring-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:800;color:var(--navy)}
+
+/* Segmented mini bar in KPI 2 */
+.segbar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--mint);gap:2px;margin-top:10px}
+.segbar i{display:block;height:100%;transition:width .4s ease}
+.segbar .sg-done{background:var(--green-bright)}
+.segbar .sg-doing{background:var(--navy2)}
+.segbar .sg-not{background:var(--line-strong)}
+
+/* Status icon bubble in KPI 3 & 4 */
+.kpi-ico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:800;flex:none}
+.kpi-ico.g{background:var(--green-bg);color:var(--green);border:1px solid var(--green-bd)}
+.kpi-ico.r{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bd)}
+.kpi-ico.a{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-bd)}
+.kpi-ico.b{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-bd)}
+
+.ms-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.ms-pill{font-size:.71rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--mint);color:var(--navy2);border:1px solid var(--blue-bd);cursor:pointer}
+.ms-pill:hover{background:var(--mint2)}
+
+/* ===== Executive Highlight & Late Alert Banners ===== */
+.exec-banner{
+  display:none;align-items:flex-start;gap:12px;background:var(--card);border:1px solid var(--blue-bd);
+  border-left:4px solid var(--navy2);border-radius:16px;padding:13px 18px;margin-bottom:18px;box-shadow:var(--shadow-sm);
+}
+.exec-banner.show{display:flex}
+.exec-banner .eb-tag{flex:none;background:var(--blue-bg);color:var(--blue);font-size:.73rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-top:1px}
+.exec-banner .eb-txt{font-size:.88rem;line-height:1.55;color:var(--text)}
+
+.late-banner{
+  display:none;flex-direction:column;gap:8px;background:var(--red-bg);border:1px solid var(--red-bd);
+  border-left:4px solid var(--red);border-radius:16px;padding:13px 18px;margin-bottom:18px;
+}
+.late-banner.show{display:flex}
+.late-head{font-size:.84rem;font-weight:800;color:var(--red);display:flex;align-items:center;gap:8px}
+.late-items{display:flex;flex-wrap:wrap;gap:8px}
+.late-chip{
+  display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--red-bd);
+  color:var(--text);font-size:.78rem;padding:5px 11px;border-radius:999px;cursor:pointer;transition:transform .15s;
+}
+.late-chip:hover{transform:translateY(-1px);border-color:var(--red)}
+.late-chip b{color:var(--red)}
+
+/* ===== Cards & Layer 2 Bento Grid ===== */
+.card{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow-sm);
+}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.card h2{font-size:1rem;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:9px;letter-spacing:.1px}
+.card h2::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--navy2);display:inline-block;flex:none}
+.card .desc{font-size:.78rem;color:var(--muted);margin-top:3px}
+.hint-pill{font-size:.72rem;font-weight:600;color:var(--navy2);background:var(--mint);border:1px solid var(--blue-bd);padding:3px 10px;border-radius:999px;white-space:nowrap}
+
+.bento-grid{display:grid;grid-template-columns:1.28fr .72fr;gap:18px;margin-bottom:18px;align-items:stretch}
+@media(max-width:1040px){.bento-grid{grid-template-columns:1fr}}
+.bento-grid > .card{margin-bottom:0;display:flex;flex-direction:column}
+.bento-right{display:flex;flex-direction:column;gap:18px}
+.bento-right > .card{margin-bottom:0}
+.chartbox{position:relative;height:360px;flex:1;min-height:310px}
+.catbox{position:relative;height:215px}
+
+/* ===== CSA Dashboard Bento Card ===== */
+.csa-mock{
+  display:flex;flex-direction:column;text-decoration:none;color:inherit;
+  border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:box-shadow .2s,transform .2s,border-color .2s;
+}
+.csa-mock:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:var(--navy2)}
 .csa-mock:focus-visible{outline:3px solid var(--navy2);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.csa-mock{transition:none}.csa-mock:hover{transform:none}}
-.csa-mock-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--mint);border-bottom:1px solid var(--line);flex:none}
-.csa-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.csa-mock-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--mint);border-bottom:1px solid var(--line)}
+.csa-dot{width:8px;height:8px;border-radius:50%;flex:none}
 .csa-dot.r{background:var(--red)} .csa-dot.a{background:var(--amber)} .csa-dot.g{background:var(--green)}
-.csa-mock-url{flex:1;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;
-  font-size:.68rem;color:var(--muted);letter-spacing:.2px;margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.csa-mock-body{padding:20px 18px;display:flex;flex-direction:column;background:var(--card)}
-.csa-stats{display:flex;justify-content:space-between;gap:8px}
-.csa-stat{flex:1;text-align:center}
-.csa-stat b{display:block;font-size:1.3rem;font-weight:800;color:var(--navy)}
-.csa-stat span{font-size:.68rem;color:var(--muted)}
-.csa-cta{margin-top:auto;background:var(--navy2);color:#fff;text-align:center;font-weight:700;font-size:.85rem;
-  padding:13px;letter-spacing:.2px;display:flex;align-items:center;justify-content:center;gap:8px;transition:filter .2s}
-.csa-mock:hover .csa-cta{filter:brightness(1.12)}
+.csa-mock-url{flex:1;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.68rem;color:var(--muted);margin-left:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.csa-mock-body{padding:14px 12px;background:var(--card)}
+.csa-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.csa-stat{text-align:center;padding:4px 2px;border-radius:10px;background:var(--card-sub)}
+.csa-stat b{display:block;font-size:1.15rem;font-weight:800;color:var(--navy)}
+.csa-stat span{font-size:.68rem;color:var(--muted);font-weight:600}
+.csa-cta{
+  background:var(--navy2);color:#fff;text-align:center;font-weight:700;font-size:.82rem;
+  padding:10px;letter-spacing:.2px;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .18s;
+}
+.csa-mock:hover .csa-cta{background:var(--navy2-hover)}
 .csa-arrow{transition:transform .2s}
 .csa-mock:hover .csa-arrow{transform:translate(3px,-3px)}
-@media(prefers-reduced-motion:reduce){.csa-cta,.csa-arrow{transition:none}.csa-mock:hover .csa-arrow{transform:none}}
-html[data-theme="dark"] .csa-cta{color:#0a0c19}
 
-/* ===== Table : Clean UI + zebra ===== */
+/* ===== Layer 3: Table Toolbar & Filters ===== */
+.tbl-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.f-group{display:inline-flex;background:var(--card-sub);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.f-btn{
+  font-family:'Sarabun',sans-serif;font-size:.76rem;font-weight:700;padding:5px 12px;border-radius:999px;
+  border:none;background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;
+}
+.f-btn:hover{color:var(--navy)}
+.f-btn.active{background:var(--navy2);color:#fff;box-shadow:0 2px 6px rgba(79,91,213,.28)}
+.f-sel{
+  font-family:'Sarabun',sans-serif;font-size:.76rem;font-weight:700;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card-sub);color:var(--navy);cursor:pointer;
+}
+.btn-expand{
+  font-family:'Sarabun',sans-serif;font-size:.76rem;font-weight:700;padding:6px 13px;border-radius:999px;
+  border:1px solid var(--blue-bd);background:var(--mint);color:var(--navy2);cursor:pointer;transition:all .15s;
+}
+.btn-expand:hover{background:var(--mint2)}
+
+/* ===== Action Plan Table ===== */
 table.acts{width:100%;border-collapse:collapse;font-size:.88rem}
-table.acts th{background:var(--mint);color:var(--navy);font-weight:700;padding:12px 12px;text-align:center;font-size:.76rem;letter-spacing:.2px}
+table.acts th{background:var(--mint);color:var(--navy);font-weight:700;padding:11px 12px;text-align:center;font-size:.76rem;letter-spacing:.2px}
 table.acts th:first-child{border-radius:12px 0 0 12px;text-align:left}
 table.acts th:last-child{border-radius:0 12px 12px 0}
 table.acts td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:middle;text-align:center}
-table.acts td.name{text-align:left;font-weight:500;max-width:420px}
+table.acts td.name{text-align:left;font-weight:600;max-width:420px}
 table.acts tr.main{cursor:pointer;transition:background .15s}
-table.acts tr.main:nth-child(4n+3){background:#F6F6FD}
+table.acts tr.main:nth-child(4n+3){background:var(--card-sub)}
 table.acts tr.main:hover{background:var(--mint)}
-.caret{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:8px;background:var(--mint);color:var(--navy2);font-size:.68rem;margin-right:9px;transition:transform .2s;flex:none}
-tr.open .caret{transform:rotate(90deg)}
-.nm{display:flex;align-items:flex-start}
-.outp{font-size:.73rem;color:var(--muted);margin-top:3px;font-weight:400}
-.pbar{background:var(--mint);border-radius:20px;height:9px;width:110px;margin:0 auto;overflow:hidden;box-shadow:inset 0 1px 2px rgba(40,45,110,.12)}
-.pbar i{display:block;height:100%;border-radius:20px;position:relative;overflow:hidden;
-  background:linear-gradient(90deg,#178A4C,#2FAE6C,#178A4C)}
+table.acts tr.main.flash{animation:rowFlash 1.2s ease}
+@keyframes rowFlash{0%{background:var(--blue-bg)}100%{background:transparent}}
+.caret{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:8px;background:var(--mint);color:var(--navy2);font-size:.66rem;margin-right:10px;transition:transform .2s;flex:none;border:1px solid var(--blue-bd)}
+tr.open .caret{transform:rotate(90deg);background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.nm{display:flex;align-items:center}
+.sub-cnt{display:block;font-size:.73rem;color:var(--muted);font-weight:500;margin-top:2px}
+
+.pbar{background:var(--mint);border-radius:999px;height:9px;width:116px;margin:0 auto;overflow:hidden;box-shadow:inset 0 1px 2px rgba(30,36,96,.12)}
+.pbar i{display:block;height:100%;border-radius:999px;position:relative;overflow:hidden;transition:width .4s ease}
 .pbar i::after{content:'';position:absolute;inset:0;
-  background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.75) 45%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.75) 55%,transparent 80%);
-  background-size:200% 100%;animation:pbarShine 2.6s linear infinite}
-@media(prefers-reduced-motion:reduce){.pbar i::after{animation:none;display:none}}
+  background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.65) 45%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.65) 55%,transparent 80%);
+  background-size:200% 100%;animation:pbarShine 2.8s linear infinite}
 @keyframes pbarShine{0%{background-position:160% 0}100%{background-position:-60% 0}}
 .pcell{display:flex;flex-direction:column;align-items:center;gap:4px}
-.pcell span{font-size:.76rem;font-weight:600;color:var(--muted)}
+.pcell span{font-size:.76rem;font-weight:700;color:var(--navy)}
 
-/* ===== Badges : soft pill bg + colored text (fintech style) ===== */
-.chip{display:inline-block;padding:4px 14px;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap;border:1px solid transparent}
-.chip.g{background:var(--green-bg);color:var(--green);border-color:#bfe6cf}
-.chip.a{background:var(--amber-bg);color:var(--amber);border-color:#efd9a6}
-.chip.r{background:var(--red-bg);color:var(--red);border-color:#f3c6c3}
-.chip.n{background:#EEF0FA;color:#5A5F7A;border-color:var(--line)}
-.chip.b{background:var(--blue-bg);color:var(--blue);border-color:#c7cdf5}
-.wchip{background:var(--mint);color:var(--navy2);font-weight:700;border-radius:999px;padding:4px 12px;font-size:.78rem;border:1px solid #D6D9F5}
-.owner{display:inline-block;background:var(--orange-soft);color:#7a531a;border:1px solid #f0dfb0;border-radius:999px;padding:2px 10px;font-size:.7rem;font-weight:600;margin-top:4px}
+/* ===== Chips & Badges ===== */
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:999px;font-size:.73rem;font-weight:700;white-space:nowrap;border:1px solid transparent}
+.chip.g{background:var(--green-bg);color:var(--green);border-color:var(--green-bd)}
+.chip.a{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-bd)}
+.chip.r{background:var(--red-bg);color:var(--red);border-color:var(--red-bd)}
+.chip.n{background:var(--card-sub);color:var(--muted);border-color:var(--line)}
+.chip.b{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-bd)}
+.wchip{background:var(--mint);color:var(--navy2);font-weight:800;border-radius:999px;padding:4px 11px;font-size:.77rem;border:1px solid var(--blue-bd)}
+.owner{display:inline-block;background:var(--orange-soft);color:var(--amber);border:1px solid var(--amber-bd);border-radius:999px;padding:1px 9px;font-size:.69rem;font-weight:700;margin-top:4px}
 
-/* ===== Sub rows / Gantt ===== */
-tr.sub td{background:#F7F7FD;padding:0}
-.subwrap{padding:14px 18px 18px 46px;overflow-x:auto}
-.gtitle{font-size:.76rem;font-weight:700;color:var(--muted);margin-bottom:10px;letter-spacing:.2px}
-table.gantt{width:100%;border-collapse:collapse;font-size:.8rem;min-width:760px}
-table.gantt th{font-size:.67rem;color:var(--muted);font-weight:600;padding:4px 2px;text-align:center;background:transparent;width:30px}
-table.gantt th.gname{text-align:left;width:auto;min-width:240px}
-table.gantt th.yr{color:var(--navy);font-weight:700;font-size:.72rem;border-bottom:1px solid var(--line);padding-bottom:3px}
-table.gantt td{padding:5px 2px;border-bottom:1px solid var(--line)}
-table.gantt tr:nth-child(even) td{background:#F6F6FD}
-table.gantt td.gname{text-align:left;color:var(--text);padding-right:10px}
-table.gantt td{position:relative}
-.msub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:26px;border-radius:8px;padding:2px 0;font-size:.66rem;font-weight:700;line-height:1.15;background:var(--mint)}
-.msub .t{color:#946115}
-.msub .a{color:#147C44}
-.msub.now{outline:2px solid var(--navy2);outline-offset:1px}
+/* ===== Sub rows / Visual Heatmap Gantt ===== */
+tr.sub td{background:var(--card-sub);padding:0}
+.subwrap{padding:14px 18px 18px 42px;overflow-x:auto}
+.gtitle{font-size:.77rem;font-weight:700;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+table.gantt{width:100%;border-collapse:collapse;font-size:.8rem;min-width:780px}
+table.gantt th{font-size:.69rem;color:var(--muted);font-weight:700;padding:5px 2px;text-align:center;background:transparent;width:36px}
+table.gantt th.gname{text-align:left;width:auto;min-width:250px}
+table.gantt th.cur-col{color:var(--navy2);background:var(--mint);border-radius:8px 8px 0 0}
+table.gantt td{padding:5px 2px;border-bottom:1px solid var(--line);position:relative}
+table.gantt td.cur-col{background:rgba(79,91,213,.045)}
+table.gantt tr:nth-child(even) td{background:rgba(79,91,213,.02)}
+table.gantt tr:nth-child(even) td.cur-col{background:rgba(79,91,213,.065)}
+table.gantt td.gname{text-align:left;color:var(--text);padding:7px 10px 7px 8px;line-height:1.4}
+
+.msub{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-height:30px;border-radius:8px;padding:2px 0;font-size:.67rem;font-weight:700;line-height:1.15;
+  background:var(--card);border:1px solid var(--line);transition:transform .12s,border-color .12s;
+}
+.msub.st-empty{background:transparent;border-color:transparent;opacity:.55}
+.msub.st-done{background:var(--green-bg);border-color:var(--green-bd)}
+.msub.st-doing{background:var(--blue-bg);border-color:var(--blue-bd)}
+.msub.st-late{background:var(--red-bg);border-color:var(--red-bd)}
+.msub.st-plan{background:var(--amber-bg);border-color:var(--amber-bd)}
+.msub .t{color:var(--amber)}
+.msub .a{color:var(--green)}
+.msub.st-late .a{color:var(--red)}
+.msub.now{box-shadow:0 0 0 2px var(--navy2);z-index:1}
 .msub.gd{cursor:pointer}
-.msub.gd:hover{outline:1px solid var(--navy2)}
+.msub.gd:hover{transform:scale(1.06);border-color:var(--navy2);z-index:2}
+
 table.gantt tr.late-row td.gname{box-shadow:inset 3px 0 0 var(--red);font-weight:600}
-.note{margin-top:12px;font-size:.8rem;background:var(--blue-bg);border-left:3px solid var(--blue);padding:9px 13px;border-radius:0 10px 10px 0;color:#2d3785}
-.issue{margin-top:8px;font-size:.8rem;background:var(--amber-bg);border-left:3px solid var(--amber);padding:9px 13px;border-radius:0 10px 10px 0;color:#7a5313}
+.note{margin-top:12px;font-size:.81rem;background:var(--blue-bg);border-left:3px solid var(--blue);padding:9px 13px;border-radius:0 10px 10px 0;color:var(--text)}
+.issue{margin-top:8px;font-size:.81rem;background:var(--amber-bg);border-left:3px solid var(--amber);padding:9px 13px;border-radius:0 10px 10px 0;color:var(--text)}
 
-/* ===== legend + footer ===== */
-.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.76rem;color:var(--muted);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.empty-msg{text-align:center;padding:30px 16px;color:var(--muted);font-size:.9rem}
+
+/* ===== Legend & Footer ===== */
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.75rem;color:var(--muted);margin-top:14px;padding-top:12px;border-top:1px solid var(--line);align-items:center}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:5px;vertical-align:-1px}
-footer{font-size:.76rem;color:var(--muted);text-align:center;margin-top:30px;line-height:1.8}
-.src-tag{display:inline-block;font-size:.72rem;background:var(--mint);border-radius:999px;padding:2px 10px;margin-left:6px;color:var(--muted)}
-@media print{.hctrl{display:none}body{background:#fff}.card{break-inside:avoid;box-shadow:none}}
+footer{font-size:.76rem;color:var(--muted);text-align:center;margin-top:20px;line-height:1.7}
 
-/* ===== Monthly detail popup ===== */
-.modal-bg{position:fixed;inset:0;background:rgba(14,15,32,.5);display:none;align-items:center;justify-content:center;z-index:90;padding:20px;backdrop-filter:blur(4px)}
-.modal{position:relative;background:#fff;border-radius:24px;max-width:560px;width:100%;padding:26px 28px;
-  box-shadow:0 24px 60px rgba(35,40,100,.28)}
-.md-title{font-weight:700;color:var(--navy);font-size:1rem;line-height:1.5}
-.md-month{font-size:.8rem;color:var(--navy2);font-weight:700;margin:5px 0 12px;letter-spacing:.3px}
-.md-body{font-size:.9rem;line-height:1.75;max-height:50vh;overflow:auto;color:var(--text)}
-.mpct{display:inline-block;background:var(--mint);color:var(--navy2);font-weight:700;border-radius:999px;padding:4px 14px;margin-bottom:9px;border:1px solid #D6D9F5}
-.md-close{margin-top:18px;font-family:'Sarabun';background:var(--navy2);color:#fff;border:none;border-radius:999px;padding:10px 28px;cursor:pointer;font-size:.85rem;letter-spacing:.3px}
-.md-close:hover{background:var(--navy)}
+/* ===== Detail Modal ===== */
+.modal-bg{position:fixed;inset:0;background:rgba(14,16,36,.52);display:none;align-items:center;justify-content:center;z-index:90;padding:20px;backdrop-filter:blur(5px)}
+.modal{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;max-width:560px;width:100%;padding:24px 26px;box-shadow:0 24px 60px rgba(20,25,80,.28)}
+.md-title{font-weight:800;color:var(--navy);font-size:1.02rem;line-height:1.45}
+.md-month{font-size:.8rem;color:var(--navy2);font-weight:700;margin:4px 0 14px;letter-spacing:.3px}
+.md-body{font-size:.9rem;line-height:1.7;max-height:55vh;overflow:auto;color:var(--text)}
+.md-metrics{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.mpct{display:inline-flex;align-items:center;gap:5px;font-weight:700;border-radius:999px;padding:4px 13px;font-size:.82rem;border:1px solid transparent}
+.mpct.tgt{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-bd)}
+.mpct.act{background:var(--green-bg);color:var(--green);border-color:var(--green-bd)}
+.mpct.late{background:var(--red-bg);color:var(--red);border-color:var(--red-bd)}
+.mpct.neu{background:var(--mint);color:var(--navy2);border-color:var(--blue-bd)}
+.md-field{margin-top:10px;padding:10px 13px;border-radius:12px;background:var(--card-sub);border:1px solid var(--line)}
+.md-field b{display:block;font-size:.75rem;color:var(--muted);margin-bottom:3px;text-transform:none}
+.md-close{margin-top:18px;font-family:'Sarabun',sans-serif;font-weight:700;background:var(--navy2);color:#fff;border:none;border-radius:999px;padding:9px 26px;cursor:pointer;font-size:.85rem}
+.md-close:hover{background:var(--navy2-hover)}
 .mcell{cursor:pointer}
-.mv{position:relative;background:var(--mint);color:var(--navy2);font-weight:700;border-radius:8px;padding:2px 0;font-size:.74rem;text-align:center;border:1px solid #D6D9F5}
+.mv{position:relative;background:var(--mint);color:var(--navy2);font-weight:700;border-radius:8px;padding:3px 0;font-size:.73rem;text-align:center;border:1px solid var(--blue-bd)}
 .mv:hover{background:var(--mint2)}
-.mv.hasd::after{content:'';position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--orange);border:1.5px solid #fff}
+.mv.hasd::after{content:'';position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--orange);border:1.5px solid var(--card)}
 
-/* ===== Accessibility: visible focus states ===== */
-a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,
-tr.main:focus-visible,.mcell:focus-visible,.md-close:focus-visible{
-  outline:3px solid var(--navy2);outline-offset:2px;border-radius:4px}
-
-/* ===== Reduced motion ===== */
+/* ===== Accessibility & Reduced Motion ===== */
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,tr.main:focus-visible,.mcell:focus-visible{
+  outline:3px solid var(--navy2);outline-offset:2px;
+}
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .pbar i::after{display:none}
 }
 
 /* ===================================================================
-   Dark mode — On-Chain Analytics tone (deep indigo-navy + glow) — [data-theme="dark"]
+   Dark Mode — Executive Deep Indigo Slate ([data-theme="dark"])
    =================================================================== */
 html[data-theme="dark"]{
-  background:radial-gradient(ellipse 900px 500px at 18% -8%, rgba(96,112,235,.30), transparent 55%),
-             radial-gradient(ellipse 800px 500px at 92% 8%, rgba(140,95,235,.22), transparent 55%),
-             linear-gradient(165deg,#090b17 0%,#0d1024 55%,#0a0c19 100%);
-  --navy:#F1F2FF; --navy2:#8B9DFF; --orange:#F0BE6A; --orange-soft:#231d10;
-  --bg:#0a0c19; --card:#12142A; --line:rgba(255,255,255,.09); --text:#E7E9FA; --muted:#8B93B4;
-  --green:#34D399; --green-bg:rgba(52,211,153,.14); --amber:#F0BE6A; --amber-bg:rgba(240,190,106,.14);
-  --red:#F0857D; --red-bg:rgba(240,133,125,.14); --blue:#8B9DFF; --blue-bg:rgba(139,157,255,.14);
-  --mint:rgba(139,157,255,.10); --mint2:rgba(139,157,255,.16);
-  --shadow:0 20px 60px rgba(90,100,230,.20),0 8px 24px rgba(0,0,0,.55);
-  --shadow-sm:0 14px 40px rgba(90,100,230,.16),0 4px 16px rgba(0,0,0,.5);
+  background:radial-gradient(ellipse 900px 500px at 18% -8%, rgba(96,112,235,.26), transparent 55%),
+             radial-gradient(ellipse 800px 500px at 92% 8%, rgba(140,95,235,.20), transparent 55%),
+             linear-gradient(165deg,#080a16 0%,#0c1024 55%,#090b18 100%);
+  --navy:#F2F4FF; --navy2:#8B9DFF; --navy2-hover:#A3B2FF; --orange:#F0BE6A; --orange-soft:rgba(240,190,106,.13);
+  --bg:#090b18; --shell:#0d1022; --card:#131730; --card-sub:#181d3b; --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16);
+  --text:#E7E9FA; --muted:#959EC2;
+  --green:#34D399; --green-bright:#34D399; --green-bg:rgba(52,211,153,.14); --green-bd:rgba(52,211,153,.32);
+  --amber:#F3C26E; --amber-bg:rgba(243,194,110,.14); --amber-bd:rgba(243,194,110,.32);
+  --red:#F88780; --red-bg:rgba(248,135,128,.14); --red-bd:rgba(248,135,128,.34);
+  --blue:#8B9DFF; --blue-bg:rgba(139,157,255,.15); --blue-bd:rgba(139,157,255,.32);
+  --mint:rgba(139,157,255,.11); --mint2:rgba(139,157,255,.18);
+  --shadow:0 20px 54px rgba(0,0,0,.55);
+  --shadow-sm:0 10px 28px rgba(0,0,0,.42);
 }
-html[data-theme="dark"] body{
-  background:radial-gradient(ellipse 900px 500px at 18% -8%, rgba(96,112,235,.30), transparent 55%),
-             radial-gradient(ellipse 800px 500px at 92% 8%, rgba(140,95,235,.22), transparent 55%),
-             linear-gradient(165deg,#090b17 0%,#0d1024 55%,#0a0c19 100%);
-  color:var(--text)}
-html[data-theme="dark"] .app-shell{background:#0c0e1e;box-shadow:0 30px 90px rgba(70,80,220,.22),0 10px 40px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.06)}
-html[data-theme="dark"] header{background:rgba(18,20,42,.6);border-bottom-color:var(--line)}
-html[data-theme="dark"] .card{background:var(--card);border-color:var(--line);box-shadow:var(--shadow-sm)}
-html[data-theme="dark"] table.acts tr.main:nth-child(4n+3){background:rgba(139,157,255,.045)}
-html[data-theme="dark"] table.acts tr.main:hover{background:var(--mint)}
-html[data-theme="dark"] tr.sub td{background:rgba(0,0,0,.18)}
-html[data-theme="dark"] table.gantt tr:nth-child(even) td{background:rgba(139,157,255,.045)}
-html[data-theme="dark"] table.gantt td{border-bottom-color:var(--line)}
-html[data-theme="dark"] .msub{background:var(--mint)}
-html[data-theme="dark"] .msub .t{color:#F0BE6A}
-html[data-theme="dark"] .msub .a{color:#34D399}
-html[data-theme="dark"] .pbar{background:var(--mint)}
-html[data-theme="dark"] .pbar i{background:linear-gradient(90deg,#34D399,#5EE8B5,#34D399)}
-html[data-theme="dark"] .wchip{background:var(--mint);color:var(--navy2);border-color:var(--line)}
-html[data-theme="dark"] .chip.n{background:var(--mint);color:#c3c8e6;border-color:var(--line)}
-html[data-theme="dark"] .src-tag{background:var(--mint);color:var(--muted)}
-html[data-theme="dark"] select#monthSel{background:var(--mint);color:var(--text);border-color:var(--line)}
-html[data-theme="dark"] .hlogo{background:var(--mint)}
-html[data-theme="dark"] .dept{background:var(--mint);color:var(--navy2)}
-html[data-theme="dark"] .badge-iso{background:var(--mint2);color:var(--navy2);border-color:var(--line)}
-html[data-theme="dark"] .legend{border-top-color:var(--line)}
-html[data-theme="dark"] .note{background:var(--blue-bg);color:#c7cdf7}
-html[data-theme="dark"] .issue{background:var(--amber-bg);color:#f5deac}
-html[data-theme="dark"] .modal{background:var(--card);box-shadow:0 24px 70px rgba(90,100,230,.32),0 10px 30px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08)}
-html[data-theme="dark"] .modal-bg{background:rgba(4,5,14,.65)}
-html[data-theme="dark"] .mv,html[data-theme="dark"] .mpct{background:var(--mint);color:var(--navy2);border-color:var(--line)}
-html[data-theme="dark"] .tt-track{box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+html[data-theme="dark"] body{background:transparent;color:var(--text)}
+html[data-theme="dark"] .app-shell{border-color:rgba(255,255,255,.07);box-shadow:0 30px 90px rgba(0,0,0,.65)}
+html[data-theme="dark"] header{background:rgba(19,23,48,.85)}
+html[data-theme="dark"] .csa-cta,html[data-theme="dark"] .f-btn.active,html[data-theme="dark"] .md-close,html[data-theme="dark"] tr.open .caret{color:#0a0d1c}
 html[data-theme="dark"] .tt-thumb{background:#E7E9FA}
+html[data-theme="dark"] .modal-bg{background:rgba(4,5,14,.72)}
+
+/* ===== Print / Executive PDF Mode ===== */
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  html,body{background:#fff !important;padding:0 !important;color:#111 !important}
+  .app-shell{box-shadow:none !important;border:none !important;background:#fff !important;border-radius:0 !important;max-width:none !important}
+  header{position:static !important;background:#fff !important;border-bottom:2px solid #d5d9ec !important;padding:10px 0 !important}
+  .hctrl,.tbl-tools,.hint-pill,.btn-print,.theme-toggle,.csa-cta{display:none !important}
+  .wrap{padding:12px 0 0 !important}
+  .card,.kpi{box-shadow:none !important;break-inside:avoid;border-color:#d5d9ec !important}
+  .bento-grid{grid-template-columns:1.2fr .8fr !important}
+  .chartbox{height:270px !important;min-height:240px !important}
+  .catbox{height:185px !important}
+  .pbar i::after{display:none !important}
+}
 </style>
 </head>
 <body>
@@ -239,139 +367,195 @@ html[data-theme="dark"] .tt-thumb{background:#E7E9FA}
 <header>
   <div class="hrow">
     <div class="hbrand">
-      <img src="logo.png" class="hlogo" alt="โลโก้องค์กร" onerror="this.style.display='none'">
+      <img src="logo.png" class="hlogo" alt="โลโก้ กฟน." onerror="this.style.display='none'">
       <div class="htitle">
-        <div class="dept">ฝบส.</div>
+        <div class="hbadges">
+          <span class="dept">ฝบส.</span>
+          <span class="badge-iso">COSO 2013</span>
+          <span class="badge-asof" id="asofBadge">กำลังโหลดข้อมูล...</span>
+        </div>
         <h1>Dashboard แผนการจัดวางระบบการควบคุมภายในและการประเมินการควบคุมด้วยตนเอง</h1>
-        <p>ประจำปี 2569 ของการไฟฟ้านครหลวง · ระยะดำเนินการ ม.ค. – ธ.ค. 2569</p>
-        <span class="badge-iso">COSO 2013</span>
+        <p>ประจำปี 2569 ของการไฟฟ้านครหลวง · ระยะดำเนินการ ม.ค. – ธ.ค. 2569 (4 หมวดงาน · 14 กิจกรรมย่อย)</p>
       </div>
     </div>
     <div class="hctrl">
-      <label class="theme-toggle">
+      <div class="ctrl-group">
+        <label for="monthSel">ข้อมูล ณ เดือน</label>
+        <select id="monthSel" aria-label="เลือกเดือนที่ต้องการดู"></select>
+      </div>
+      <label class="theme-toggle" title="สลับโหมดสว่าง/มืด">
         <input type="checkbox" id="themeToggle" aria-label="สลับโหมดมืด">
         <span class="tt-track"><span class="tt-thumb"></span></span>
         <span class="tt-label">โหมดมืด</span>
       </label>
-      <div>
-        <label for="monthSel">ข้อมูล ณ เดือน</label><br>
-        <select id="monthSel"></select>
-      </div>
+      <button type="button" class="btn-print" onclick="window.print()" title="พิมพ์หรือบันทึกเป็นรายงาน PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>พิมพ์ / PDF</span>
+      </button>
     </div>
   </div>
 </header>
 
 <div class="wrap">
 
-  <!-- Charts -->
-  <div class="grid2">
-    <div class="card">
-      <h2>ความก้าวหน้าสะสมรายเดือน (S-Curve)</h2>
-      <div class="desc">เป้าหมายสะสมถ่วงน้ำหนักตามแผน เทียบกับผลการดำเนินงานจริง (ร้อยละ)</div>
-      <div class="chartbox"><canvas id="scurve"></canvas></div>
-    </div>
-    <div class="card csa-card">
-      <h2>CSA Dashboard 2569</h2>
-      <div class="desc">Dashboard การประเมินการควบคุมภายในด้วยตนเอง (CSA) งวดปี 2569 ของ กฟน.</div>
-      <a class="csa-mock" href="https://atomnet18-lang.github.io/csa-dashboard-2569/" target="_blank" rel="noopener noreferrer" aria-label="เปิด CSA Dashboard 2569 ในแท็บใหม่">
-        <div class="csa-mock-bar">
-          <span class="csa-dot r"></span><span class="csa-dot a"></span><span class="csa-dot g"></span>
-          <span class="csa-mock-url">csa-dashboard-2569.github.io</span>
-        </div>
-        <div class="csa-mock-body">
-          <div class="csa-stats">
-            <div class="csa-stat"><b>57</b><span>หน่วยงาน</span></div>
-            <div class="csa-stat"><b>212</b><span>กระบวนงาน</span></div>
-            <div class="csa-stat"><b>31,028</b><span>รายการความเสี่ยง</span></div>
-          </div>
-        </div>
-        <div class="csa-cta">เปิด CSA Dashboard 2569 <span class="csa-arrow">↗</span></div>
-      </a>
-    </div>
+  <!-- Layer 1: Executive KPI Hero Strip -->
+  <section class="kpi-grid" id="kpiGrid" aria-label="ตัวชี้วัดภาพรวมสำหรับผู้บริหาร"></section>
+
+  <!-- Conditional Executive Monthly Summary (from Excel sheet "สรุปรายเดือน") -->
+  <div class="exec-banner" id="summaryBanner" role="region" aria-label="รายงานสรุปประจำเดือน">
+    <span class="eb-tag" id="summaryTag">รายงานประจำเดือน</span>
+    <div class="eb-txt" id="summaryText"></div>
   </div>
 
-  <!-- Activity table -->
-  <div class="card">
-    <h2>รายละเอียดตามแผนปฏิบัติการ (4 หมวดงาน · 14 กิจกรรมย่อย)</h2>
-    <div class="desc">คลิกที่แถวหมวดงานเพื่อดูกิจกรรมย่อย ผู้รับผิดชอบ และความก้าวหน้ารายเดือน · เดือนที่เลือกถูกเน้นกรอบ</div>
-    <div style="overflow-x:auto">
-    <table class="acts">
-      <thead><tr>
-        <th>หมวดงาน / ผลผลิต</th><th>ถ่วงน้ำหนัก</th><th>เป้าหมาย<br>(% หมวด)</th>
-        <th>ผลงาน<br>(% หมวด)</th><th>ความก้าวหน้า</th><th>สถานะเทียบแผน</th><th>สถานะงาน</th>
-      </tr></thead>
-      <tbody id="actbody"></tbody>
-    </table>
-    </div>
-    <div class="legend">
-      <span><i style="background:var(--green-bg);border:1px solid var(--green)"></i>ตามแผน / เร็วกว่าแผน</span>
-      <span><i style="background:var(--amber-bg);border:1px solid var(--amber)"></i>ล่าช้าเล็กน้อย (&lt; 10 จุด)</span>
-      <span><i style="background:var(--red-bg);border:1px solid var(--red)"></i>ล่าช้า (≥ 10 จุด)</span>
-      <span><i style="background:#eef0f4"></i>ยังไม่ถึงกำหนด / รอรายงานผล</span>
-      <span style="color:var(--navy);font-weight:600;margin-left:4px">| กิจกรรมย่อย (Gantt):</span>
-      <span><i style="background:#866623"></i>ตัวเลขบน = เป้าหมาย %</span>
-      <span><i style="background:#2F6844"></i>ตัวเลขล่าง = ผลจริง %</span>
-      <span><i style="background:#eef0f4"></i>ยังไม่ถึงกำหนด / รอรายงานผล</span>
-    </div>
+  <!-- Conditional Delayed Sub-activities Alert -->
+  <div class="late-banner" id="lateBanner" role="region" aria-label="แจ้งเตือนกิจกรรมล่าช้า">
+    <div class="late-head" id="lateHead"></div>
+    <div class="late-items" id="lateItems"></div>
   </div>
+
+  <!-- Layer 2: Bento Visual Storytelling -->
+  <section class="bento-grid">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>ความก้าวหน้าสะสมรายเดือน (S-Curve)</h2>
+          <div class="desc">เป้าหมายสะสมถ่วงน้ำหนักตามแผน เทียบกับผลการดำเนินงานจริง (ร้อยละ)</div>
+        </div>
+        <span class="hint-pill">คลิกที่เดือนบนกราฟเพื่อสลับดู</span>
+      </div>
+      <div class="chartbox"><canvas id="scurve"></canvas></div>
+    </div>
+
+    <div class="bento-right">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>เปรียบเทียบความก้าวหน้ารายหมวดงาน</h2>
+            <div class="desc">เป้าหมายเทียบผลงานจริง ณ เดือนที่เลือก (คลิกแท่งเพื่อดูรายละเอียด)</div>
+          </div>
+        </div>
+        <div class="catbox"><canvas id="catChart"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head" style="margin-bottom:10px">
+          <div>
+            <h2>CSA Dashboard 2569</h2>
+            <div class="desc">ระบบประเมินการควบคุมภายในด้วยตนเอง (CSA) กฟน.</div>
+          </div>
+        </div>
+        <a class="csa-mock" href="https://atomnet18-lang.github.io/csa-dashboard-2569/" target="_blank" rel="noopener noreferrer" aria-label="เปิด CSA Dashboard 2569 ในแท็บใหม่">
+          <div class="csa-mock-bar">
+            <span class="csa-dot r"></span><span class="csa-dot a"></span><span class="csa-dot g"></span>
+            <span class="csa-mock-url">atomnet18-lang.github.io/csa-dashboard-2569</span>
+          </div>
+          <div class="csa-mock-body">
+            <div class="csa-stats">
+              <div class="csa-stat"><b>57</b><span>หน่วยงาน</span></div>
+              <div class="csa-stat"><b>212</b><span>กระบวนงาน</span></div>
+              <div class="csa-stat"><b>31,028</b><span>ความเสี่ยง</span></div>
+            </div>
+          </div>
+          <div class="csa-cta">เปิด CSA Dashboard 2569 <span class="csa-arrow">↗</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layer 3: Action Plan & Interactive Gantt -->
+  <section class="card" id="planCard">
+    <div class="card-head">
+      <div>
+        <h2>รายละเอียดตามแผนปฏิบัติการ (4 หมวดงาน · 14 กิจกรรมย่อย)</h2>
+        <div class="desc">คลิกที่แถวหมวดงานเพื่อกางตาราง Gantt รายเดือน · คลิกช่องเดือนเพื่อดูผลผลิตและผู้รับผิดชอบ</div>
+      </div>
+      <div class="tbl-tools">
+        <div class="f-group" id="statusFilter" role="group" aria-label="กรองตามสถานะ">
+          <button type="button" class="f-btn active" data-f="all">ทั้งหมด</button>
+          <button type="button" class="f-btn" data-f="doing">กำลังทำ</button>
+          <button type="button" class="f-btn" data-f="done">เสร็จสิ้น</button>
+          <button type="button" class="f-btn" data-f="late">ล่าช้า</button>
+        </div>
+        <select id="ownerFilter" class="f-sel" aria-label="กรองตามผู้รับผิดชอบ">
+          <option value="all">ผู้รับผิดชอบ: ทั้งหมด</option>
+          <option value="ฝบส.">ฝบส.</option>
+          <option value="ทุกหน่วยงาน">ทุกหน่วยงาน</option>
+          <option value="ฝตส.">ฝตส.</option>
+        </select>
+        <button type="button" class="btn-expand" id="expandAllBtn">กางทั้งหมด</button>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto">
+      <table class="acts">
+        <thead><tr>
+          <th>หมวดงาน</th><th>ถ่วงน้ำหนัก</th><th>เป้าหมาย<br>(% หมวด)</th>
+          <th>ผลงาน<br>(% หมวด)</th><th>ความก้าวหน้า</th><th>สถานะเทียบแผน</th><th>สถานะงาน</th>
+        </tr></thead>
+        <tbody id="actbody"></tbody>
+      </table>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:var(--green-bg);border:1px solid var(--green)"></i>ตามแผน / เสร็จสิ้น</span>
+      <span><i style="background:var(--blue-bg);border:1px solid var(--blue)"></i>อยู่ระหว่างดำเนินการ</span>
+      <span><i style="background:var(--amber-bg);border:1px solid var(--amber)"></i>ล่าช้าเล็กน้อย (&lt; 10 จุด) / รอผล</span>
+      <span><i style="background:var(--red-bg);border:1px solid var(--red)"></i>ล่าช้า (≥ 10 จุด)</span>
+      <span style="color:var(--navy);font-weight:700;margin-left:4px">| ช่อง Gantt:</span>
+      <span><i style="background:var(--amber)"></i>บน = เป้าหมาย %</span>
+      <span><i style="background:var(--green)"></i>ล่าง = ผลจริง %</span>
+    </div>
+  </section>
+
+  <footer>
+    ที่มาของแผน: เอกสารแนบ 5.1_AP_แผนการควบคุมภายใน ปี 2569 (ปรับปรุงไตรมาส 2) · การไฟฟ้านครหลวง (ฝบส.)
+  </footer>
 
 </div>
 </div>
 
 <!-- Popup รายละเอียดรายเดือน -->
-<div class="modal-bg" id="modalBg"><div class="modal">
-  <div id="mdTitle" class="md-title"></div>
-  <div id="mdMonth" class="md-month"></div>
-  <div id="mdBody" class="md-body"></div>
-  <button class="md-close" onclick="document.getElementById('modalBg').style.display='none'">ปิด</button>
-</div></div>
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="mdTitle">
+  <div class="modal">
+    <div id="mdTitle" class="md-title"></div>
+    <div id="mdMonth" class="md-month"></div>
+    <div id="mdBody" class="md-body"></div>
+    <button type="button" class="md-close" onclick="document.getElementById('modalBg').style.display='none'">ปิดหน้าต่าง</button>
+  </div>
+</div>
 
 <script>
-(function(){
-  var KEY='ic-dashboard-theme';
-  var t=document.getElementById('themeToggle');
-  if(!t)return;
-  t.checked = document.documentElement.getAttribute('data-theme')==='dark';
-  t.addEventListener('change',function(){
-    if(t.checked){document.documentElement.setAttribute('data-theme','dark');try{localStorage.setItem(KEY,'dark');}catch(e){}}
-    else{document.documentElement.removeAttribute('data-theme');try{localStorage.setItem(KEY,'light');}catch(e){}}
-  });
-})();
-/* ================= ข้อมูลแผน (จากเอกสารแนบ 1: แผนการควบคุมภายใน กฟน. ปี 2569) ================= */
-/* ระยะดำเนินการ 12 เดือน : ม.ค.–ธ.ค. 2569 (ตามแผน AP_CSA 2569 Q2) */
+/* ================= ข้อมูลแผน (จากเอกสารแนบ 5.1_AP_แผนการควบคุมภายใน ปี 2569_Q2) ================= */
 const MONTHS=[
  {a:'ม.ค.',y:2569},{a:'ก.พ.',y:2569},{a:'มี.ค.',y:2569},{a:'เม.ย.',y:2569},{a:'พ.ค.',y:2569},{a:'มิ.ย.',y:2569},
  {a:'ก.ค.',y:2569},{a:'ส.ค.',y:2569},{a:'ก.ย.',y:2569},{a:'ต.ค.',y:2569},{a:'พ.ย.',y:2569},{a:'ธ.ค.',y:2569}
 ];
-const NM=MONTHS.length;                 // 12
+const NM=MONTHS.length;
 const THM={'ม.ค.':1,'ก.พ.':2,'มี.ค.':3,'เม.ย.':4,'พ.ค.':5,'มิ.ย.':6,'ก.ค.':7,'ส.ค.':8,'ก.ย.':9,'ต.ค.':10,'พ.ย.':11,'ธ.ค.':12};
-const mLabel=i=>`${MONTHS[i].a} ${MONTHS[i].y}`;          // ป้ายเต็ม
-const mShort=i=>`${MONTHS[i].a}${String(MONTHS[i].y).slice(2)}`; // ย่อ เช่น ม.ค.69
+const mLabel=i=>`${MONTHS[i].a} ${MONTHS[i].y}`;
+const mShort=i=>`${MONTHS[i].a}${String(MONTHS[i].y).slice(2)}`;
 
-/* แต่ละหมวด: w = ผลรวมค่าถ่วงน้ำหนักของกิจกรรมย่อย (รวมทั้งหมด = 100)
-   subs : {c รหัส, n ชื่อ, o ผู้รับผิดชอบ, w ค่าถ่วงน้ำหนัก, target[] เป้าหมายรายเดือน (0-100, null=ยังไม่ถึงกำหนด),
-           output ผลผลิต, due กำหนดเวลาแล้วเสร็จ}  ที่มา: แนบ 5.1_AP_แผนการควบคุมภายใน ปี 2569_Q2 */
 const ACTIVITIES=[
- {id:1, w:20, name:'การทบทวนการจัดวางระบบการควบคุมภายใน',
+ {id:1, w:20, short:'หมวด 1 ทบทวนจัดวางฯ', name:'การทบทวนการจัดวางระบบการควบคุมภายใน',
   subs:[
    {c:'1.1',n:'ชี้แจงแผนการจัดวางระบบการควบคุมภายในและการประเมินการควบคุมด้วยตนเอง ประจำปี',o:'ฝบส.',w:10,target:[50,100,100,100,100,100,100,100,100,100,100,100],output:'1. สื่อสารแผนการจัดวางระบบการควบคุมภายในฯ ประจำปี 2569 ของการไฟฟ้านครหลวง ผ่านช่องทางภายในที่เหมาะสม',due:'ก.พ.69'},
    {c:'1.2',n:'กำกับ ติดตามให้รายงานผลการทบทวนฯ และคู่มือการควบคุมภายในของหน่วยงาน เสนอสายงาน',o:'ฝบส.',w:5,target:[null,null,50,100,100,100,100,100,100,100,100,100],output:'1. รายงานผลการทบทวนฯ',due:'เม.ย.69'},
    {c:'1.3',n:'สรุปผลการทบทวนการจัดวางฯ ของทุกหน่วยงาน เสนอ ผวก. ทราบ',o:'ฝบส.',w:5,target:[null,null,null,null,50,100,100,100,100,100,100,100],output:'รายงานสรุปผลการจัดวางระบบการควบคุมภายในและการประเมินการควบคุมด้วยตนเองของ กฟน. ปี 2568 (มกราคม-มิถุนายน)',due:'มิ.ย.69'}
   ]},
- {id:2, w:25, name:'การประเมินการควบคุมด้วยตนเอง',
+ {id:2, w:25, short:'หมวด 2 ประเมิน CSA', name:'การประเมินการควบคุมด้วยตนเอง',
   subs:[
    {c:'2.1',n:'การสอบทานการปฏิบัติตามกระบวนงานที่ได้จัดวางไว้ และจัดทำรายงานผลการสอบทานฯ รายงานผลการสอบทาน พร้อมข้อเสนอแนะแก่หัวหน้าหน่วยงาน',o:'ทุกหน่วยงาน\nฝบส.',w:5,target:[null,null,null,null,null,35,70,100,100,100,100,100],output:'รายงานผลการสอบทาน และข้อเสนอแนะ (ถ้ามี)',due:'ส.ค.69'},
    {c:'2.2',n:'การประเมินองค์ประกอบของการควบคุมภายใน และจัดทำ "ร่าง" รายงานการประเมินองค์ประกอบของการควบคุมภายใน (แบบ ปค.4)',o:'ทุกหน่วยงาน\nฝบส.',w:10,target:[null,null,null,null,null,null,null,20,40,60,80,100],output:'1. แบบปย.1\n2. แบบปย.1-1\n3. ร่าง รายงานการประเมินองค์ประกอบของการควบคุมภายใน (แบบ ปค.4)',due:'ธ.ค.69'},
    {c:'2.3',n:'การประเมินความเพียงพอและประสิทธิผลของระบบการควบคุมภายใน และจัดทำรายงานผลการประเมินการควบคุมด้วยตนเอง',o:'ทุกหน่วยงาน\nฝบส.',w:5,target:[null,null,null,null,null,null,null,20,40,60,80,100],output:'แบบประเมินการควบคุมภายใน (ค.๒/ปม)',due:'ธ.ค.69'},
    {c:'2.4',n:'จัดทำ ร่าง รายงานการประเมินผลการควบคุมภายใน (แบบ ปค.5)  และ ร่าง รายงานการติดตามการประเมินผลการควบคุมภายใน (แบบติดตาม ปค.5)',o:'ฝบส.',w:5,target:[null,null,null,null,null,null,null,20,40,60,80,100],output:'1. ร่าง รายงานการประเมินผลการควบคุมภายใน (แบบ ปค.5) \n2. ร่าง รายงานการติดตามการประเมินผลการควบคุมภายใน (แบบติดตาม ปค.5)',due:'ธ.ค.69'}
   ]},
- {id:3, w:20, name:'การจัดทำรายงานการควบคุมภายในของ กฟน. ประจำปี 2569',
+ {id:3, w:20, short:'หมวด 3 จัดทำรายงานฯ', name:'การจัดทำรายงานการควบคุมภายในของ กฟน. ประจำปี 2569',
   subs:[
    {c:'3.1',n:'จัดทำ "ร่าง" รายงานการควบคุมภายใน ของ กฟน. ประจำปี 2568 เตรียมนำเสนอคณะกรรมการที่เกี่ยวข้อง ประกอบด้วย แบบ ปค.๑, แบบ ปค.๔,  แบบ ปค.๕, แบบติดตาม ปค.๕, และแบบ ปค.๖',o:'ฝบส.\nฝตส.',w:10,target:[35,70,100,100,100,100,100,100,100,100,100,100],output:'1) แบบ ปค.1 หนังสือรับรองการประเมินผลการควบคุมภายใน  \n2) แบบ ปค.4 รายงานการประเมินองค์ประกอบของการควบคุมภายใน \n3) แบบ ปค.5 รายงานการประเมินผลการควบคุมภายใน และแบบติดตาม ปค.5\n4) แบบ ปค.6 รายงานการสอบทานการประเมินผลการควบคุมภายในของผู้ตรวจสอบภายใน',due:'มี.ค. 69'},
    {c:'3.2',n:'เสนอ รายงานการควบคุมภายใน ของ กฟน. ประจำปี 2568 ที่ผ่านความเห็นชอบจากคณะผู้บริหาร ESGRC นำเสนอ ผู้ว่าการ ให้ความเห็นชอบและลงนามในแบบ ปค.๑, แบบ ปค.๔,  แบบ ปค.๕, แบบติดตาม ปค.๕, และแบบ ปค.๖',o:'ฝบส.',w:5,target:[35,70,100,100,100,100,100,100,100,100,100,100],output:'รายงานการควบคุมภายในของ กฟน. ประจำปี ที่ผู้ว่าการ ให้ความเห็นชอบและลงนาม',due:'มี.ค. 69'},
    {c:'3.3',n:'จัดทำ ร่าง รายงานการควบคุมภายใน ของ กฟน. ประจำปี 2569 เตรียมนำเสนอคณะกรรมการที่เกี่ยวข้อง',o:'ฝบส.',w:5,target:[null,null,null,null,null,null,null,null,null,35,70,100],output:'รายงานการควบคุมภายในของ กฟน. ประจำปี นำส่งกระทรวงมหาดไทยภายใน 90 วัน นับแต่วันสิ้นปีบัญชี',due:'ธ.ค. 69'}
   ]},
- {id:4, w:35, name:'การพัฒนาระบบการควบคุมภายในของ กฟน.',
+ {id:4, w:35, short:'หมวด 4 พัฒนาระบบฯ', name:'การพัฒนาระบบการควบคุมภายในของ กฟน.',
   subs:[
    {c:'4.1',n:'พัฒนาการควบคุมภายใน โดยทบทวน/ปรับปรุงกระบวนงานพื้นฐาน/กระบวนงานภารกิจ ร่วมกับหน่วยงานที่เกี่ยวข้อง',o:'ทุกหน่วยงาน\nฝบส.',w:10,target:[15,30,45,60,60,60,65,70,80,90,100,100],output:'1) กระบวนงานพื้นฐานที่ผ่านการปรับปรุง และนำเข้าสู่ระบบ MEA GRC \n   - รอบจัดวาง\n   - รอบประเมินฯ (ถ้ามี)',due:'เม.ย.69\nพ.ย.69'},
    {c:'4.2',n:'อบรม ให้ความรู้ ให้คำปรึกษาหน่วยงาน และกำกับติดตามการดำเนินงาน',o:'ฝบส.',w:12,target:[15,30,50,60,60,60,70,80,85,90,95,100],output:'1. สื่อการเรียนรู้ One pages \n2. การจัดประชุมเชิงปฏิบัติการ (รอบจัดวางฯ)\n3. การจัดประชุมเชิงปฏิบัติการ (รอบประเมินฯ)',due:'ปีละ 10 สื่อ\nมี.ค.69\nส.ค.69'},
@@ -380,7 +564,6 @@ const ACTIVITIES=[
   ]}
 ];
 
-/* คำนวณเป้าหมายสะสม (% ของหมวด) รายเดือน : เฉลี่ยความคืบหน้าเชิงเส้นของกิจกรรมย่อย (ถ่วงน้ำหนักเท่ากันภายในหมวด) */
 function buildPlans(){
   ACTIVITIES.forEach(a=>{
     a.plan=[];
@@ -393,24 +576,24 @@ function buildPlans(){
   });
 }
 
-/* ================= ผลงานจริง (โหลดจาก CSV) =================
-   ไฟล์ data/IC_Dashboard.csv (export จาก SharePoint List / Microsoft Lists)
-   คอลัมน์: AID, Status, Note, Issue, แล้วตามด้วยคอลัมน์รายเดือน "ม.ค.69" ... "ธ.ค.69","ม.ค.70","ก.พ.70","มี.ค.70"
-   - AID แถวหมวดหลัก = "n-0"  | ช่องเดือน = % สะสม (0-100) หรือ "45 - รายละเอียดงาน"
-   - AID แถวกิจกรรมย่อย = "n-m" (เช่น 2-4 = ข้อ 2.4) | ช่องเดือน = ข้อความรายละเอียดงานของเดือนนั้น
-   - Status: ยังไม่ดำเนินการ / อยู่ระหว่างดำเนินการ / เสร็จสิ้น  | Note: ความคืบหน้า | Issue: ปัญหา/แนวทางแก้ไข */
-let ACTUAL={};   // ACTUAL[id][m] = {v,d,note,issue,st}
-let SUBM={};     // SUBM['2.4'][m] = รายละเอียดงานรายเดือน
-let MSUM={};     // MSUM[m] = ข้อความสรุปภาพรวมประจำเดือน
+/* ================= State & Data Loading ================= */
+let ACTUAL={}, SUBM={}, MSUM={};
+let curM=5, hasActual=false, lastActMonth=-1;
+let scurveChart=null, catChart=null;
+let filterStatus='all', filterOwner='all';
+const expandedIds=new Set();
 
+function isDark(){return document.documentElement.getAttribute('data-theme')==='dark';}
 function planAt(a,m){return a.plan[m];}
 function actualAt(id,m){
   let r=null; const rec=ACTUAL[id]||{};
-  for(let i=0;i<=m;i++){ if(rec[i]!=null&&rec[i].v!=null)r=rec[i].v; } return r;
+  for(let i=0;i<=m;i++){ if(rec[i]!=null&&rec[i].v!=null)r=rec[i].v; }
+  return r;
 }
 function lastInfo(id,m,key){
   let r=null; const rec=ACTUAL[id]||{};
-  for(let i=0;i<=m;i++){ if(rec[i]&&rec[i][key])r=rec[i][key]; } return r;
+  for(let i=0;i<=m;i++){ if(rec[i]&&rec[i][key])r=rec[i][key]; }
+  return r;
 }
 function overall(m,useActual){
   let s=0,has=false;
@@ -419,10 +602,9 @@ function overall(m,useActual){
     if(useActual&&v==null)continue;
     has=true; s+=a.w/100*(v??0);
   }
-  return useActual&&!has?null:s;
+  return useActual&&!has?null:Math.round(s*100)/100;
 }
 
-/* map ชื่อคอลัมน์เดือน → index 0-14 (รองรับ "ม.ค.69","A_ม.ค.70","มี.ค. 2570" และตัวเลข 1-15) */
 function mIdx(label){
   label=(label||'').toString().trim();
   if(/^\d+$/.test(label)){const n=parseInt(label); if(n>=1&&n<=NM)return n-1;}
@@ -446,11 +628,11 @@ function parseCSV(t){
 }
 
 function loadActual(text){
-  const rows=parseCSV(text.replace(/^﻿/,'')); if(rows.length<2)return false;
+  const rows=parseCSV(text.replace(/^\uFEFF/,'')); if(rows.length<2)return false;
   const h=rows[0].map(x=>x.trim());
   const hl=h.map(x=>x.toLowerCase());
   const find=names=>hl.findIndex(c=>names.some(n=>c.includes(n)));
-  let iA=hl.findIndex(c=>c==='aid'); if(iA<0)iA=hl.findIndex(c=>c==='id'); // AID มาก่อนเสมอ กัน SharePoint แถมคอลัมน์ ID
+  let iA=hl.findIndex(c=>c==='aid'); if(iA<0)iA=hl.findIndex(c=>c==='id');
   const iS=find(['status','สถานะ']), iN=find(['note','หมายเหตุ','ความคืบหน้า']), iI=find(['issue','ปัญหา']);
   const skip=new Set([iA,iS,iN,iI]);
   const monthCols=[];
@@ -460,10 +642,10 @@ function loadActual(text){
   for(let r=1;r<rows.length;r++){const c=rows[r]; if(!c[iA])continue;
     const aidRaw=(c[iA]||'').trim();
     if(/^summary$/i.test(aidRaw)){ for(const [j,mi] of monthCols){const raw=(c[j]??'').toString().trim(); if(raw!=='')MSUM[mi]=raw;} continue; }
-    const ma=aidRaw.match(/(\d+)\s*-\s*(\d+)/); if(!ma)continue; // รองรับคำนำหน้า เช่น A1-0 (กัน Excel แปลงเป็นวันที่) และแบบเดิม 1-0
+    const ma=aidRaw.match(/(\d+)\s*-\s*(\d+)/); if(!ma)continue;
     const id=parseInt(ma[1]), sx=parseInt(ma[2]);
     const st=iS>=0?(c[iS]||'').trim():'', note=iN>=0?(c[iN]||'').trim():'', issue=iI>=0?(c[iI]||'').trim():'';
-    if(sx>0){ // กิจกรรมย่อย n.m — ค่าช่องเดือน = ผลจริง % (ตัวเลข 0-100)
+    if(sx>0){
       const sid=id+'.'+sx;
       for(const [j,mi] of monthCols){const raw=(c[j]??'').toString().trim(); if(raw==='')continue;
         const v=parseFloat(raw); if(!isNaN(v)){SUBM[sid]=SUBM[sid]||{}; SUBM[sid][mi]=v; n++;}}
@@ -478,25 +660,31 @@ function loadActual(text){
       ACTUAL[id][mi]={v,d,note:'',issue:'',st:''}; if(mi>lastM)lastM=mi; n++;}
     ACTUAL[id][lastM]=Object.assign(ACTUAL[id][lastM]||{v:null,d:''},{note,issue,st});
   }
+  // Find latest month with actual data
+  lastActMonth=-1;
+  for(const a of ACTIVITIES){
+    const rec=ACTUAL[a.id]||{};
+    for(let j=0;j<NM;j++){ if(rec[j]&&rec[j].v!=null&&j>lastActMonth) lastActMonth=j; }
+  }
   return n>0;
 }
 
-/* ================= Rendering ================= */
-let curM=5, scurveChart=null, hasActual=false;
+/* ================= Status & Helpers ================= */
+const fmt=v=>v==null?'–':(Math.round(v*100)/100).toLocaleString('th-TH');
+const esc=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>');
+const WS_DONE='เสร็จสิ้น',WS_DOING='อยู่ระหว่างดำเนินการ',WS_NOT='ยังไม่ดำเนินการ';
 
 function status(a,m){
   const t=planAt(a,m), v=actualAt(a.id,m);
   if(t===0)return{cls:'n',txt:'ยังไม่ถึงกำหนด'};
   if(v==null)return{cls:'b',txt:'รอรายงานผล'};
-  const d=v-t;
+  const d=Math.round((v-t)*100)/100;
   if(d>=0)return{cls:'g',txt:d>0?'เร็วกว่าแผน':'ตามแผน'};
   if(d>-10)return{cls:'a',txt:'ล่าช้าเล็กน้อย'};
   return{cls:'r',txt:'ล่าช้า'};
 }
-const fmt=v=>v==null?'–':(Math.round(v*100)/100).toLocaleString('th-TH');
-const WS_DONE='เสร็จสิ้น',WS_DOING='อยู่ระหว่างดำเนินการ',WS_NOT='ยังไม่ดำเนินการ';
 function workStatus(id,m){const v=actualAt(id,m); if(v==null)return ''; if(v>=100)return WS_DONE; if(v>0)return WS_DOING; return WS_NOT;}
-function subActualAt(sid,m){const sm=SUBM[sid]||{}; let v=null; for(let i=0;i<=m;i++){if(sm[i]!=null)v=sm[i];} return v;} // ผลจริง % ล่าสุด ≤ เดือนที่เลือก
+function subActualAt(sid,m){const sm=SUBM[sid]||{}; let v=null; for(let i=0;i<=m;i++){if(sm[i]!=null)v=sm[i];} return v;}
 function subStatusAt(sid,m){const v=subActualAt(sid,m); if(v==null)return ''; if(v>=100)return WS_DONE; if(v>0)return WS_DOING; return WS_NOT;}
 function wsChip(s){
   if(s===WS_DONE)return `<span class="chip g">✓ ${WS_DONE}</span>`;
@@ -504,118 +692,501 @@ function wsChip(s){
   if(s===WS_NOT)return `<span class="chip n">○ ${WS_NOT}</span>`;
   return '<span class="chip n">–</span>';
 }
+function dueMonthIdx(sub){return sub.target.findIndex(v=>v===100);}
+function isLateSub(sub,m){
+  if(!hasActual)return false;
+  const t=sub.target[m];
+  if(t!==100)return false;
+  const v=subActualAt(sub.c,m);
+  return v==null||v<100;
+}
+function lateSubs(m){
+  const out=[];
+  for(const a of ACTIVITIES) for(const sub of a.subs){
+    if(isLateSub(sub,m)){
+      const due=dueMonthIdx(sub), v=subActualAt(sub.c,m);
+      out.push({aid:a.id,c:sub.c,nm:sub.n,due,dueLabel:sub.due,acc:v==null?0:v,months:m-due});
+    }
+  }
+  return out;
+}
+function upcomingMilestones(m){
+  const list=[];
+  for(const a of ACTIVITIES) for(const sub of a.subs){
+    const st=subStatusAt(sub.c,m);
+    if(st===WS_DONE) continue;
+    const due=dueMonthIdx(sub);
+    if(due>=m) list.push({aid:a.id,c:sub.c,n:sub.n,due,dueShort:mShort(due)});
+  }
+  list.sort((x,y)=>x.due-y.due);
+  return list;
+}
 
+/* ================= Layer 1: Executive KPIs & Banners ================= */
+function renderKPIs(){
+  const plan=overall(curM,false);
+  const act=hasActual&&curM<=lastActMonth ? overall(curM,true) : (hasActual ? overall(curM,true) : null);
+  const diff=act==null?null:Math.round((act-plan)*100)/100;
 
-/* ===== ไฮไลต์ "กระพริบ" ที่เดือนซึ่งเลือกอยู่ บนแกนเดือนของ S-Curve ===== */
-const BLINK_COLOR='#e0820c';   // ส้มสด เข้ากับธีม
-const blinkMonthPlugin={
-  id:'blinkMonth',
+  let diffChip='<span class="chip b">รอรายงานผล</span>';
+  if(diff!=null){
+    if(diff>0) diffChip=`<span class="chip g">▲ เร็วกว่าแผน +${fmt(diff)} จุด</span>`;
+    else if(diff===0) diffChip=`<span class="chip g">✓ ตามแผน</span>`;
+    else if(diff>-10) diffChip=`<span class="chip a">▼ ล่าช้า ${fmt(diff)} จุด</span>`;
+    else diffChip=`<span class="chip r">⚠ ล่าช้า ${fmt(diff)} จุด</span>`;
+  }
+
+  // Ring geometry (r=25 -> circumference ~157.08)
+  const C=2*Math.PI*25;
+  const actPct=Math.min(Math.max(act??0,0),100);
+  const planPct=Math.min(Math.max(plan??0,0),100);
+  const actOff=C*(1-actPct/100);
+  const planOff=C*(1-planPct/100);
+  const ringColor=diff==null?'var(--navy2)':(diff>=0?'var(--green-bright)':(diff>-10?'var(--amber)':'var(--red)'));
+
+  // Sub-activity breakdown
+  let totalSubs=0, doneCnt=0, doingCnt=0, notCnt=0;
+  for(const a of ACTIVITIES) for(const sub of a.subs){
+    totalSubs++;
+    const st=subStatusAt(sub.c,curM);
+    if(st===WS_DONE) doneCnt++;
+    else if(st===WS_DOING) doingCnt++;
+    else notCnt++;
+  }
+
+  // Late activities
+  const lates=lateSubs(curM);
+  const lateCls=lates.length>0?'r':'g';
+
+  // Upcoming milestones
+  const ups=upcomingMilestones(curM);
+  const nextDue=ups.length?ups[0].due:null;
+  const nearUps=nextDue!=null?ups.filter(x=>x.due<=Math.min(nextDue+1,NM-1)):[];
+  const msTitle=nextDue!=null ? (nearUps.some(x=>x.due!==nextDue)?`${mShort(nextDue)} – ${mShort(nearUps[nearUps.length-1].due)}`:mLabel(nextDue)) : 'ครบทุกกำหนดแล้ว';
+  const msPills=nearUps.slice(0,5).map(u=>`<span class="ms-pill mcell" data-sub="${u.c}" data-m="${curM}" title="${esc(u.n)}">${u.c}</span>`).join('')
+    +(nearUps.length>5?`<span class="ms-pill" style="cursor:default">+${nearUps.length-5}</span>`:'');
+
+  document.getElementById('kpiGrid').innerHTML=`
+    <div class="kpi">
+      <div class="kpi-top">
+        <div>
+          <div class="kpi-lbl">ความก้าวหน้าสะสม ณ ${mShort(curM)}</div>
+          <div class="kpi-val">${act==null?'–':fmt(act)+'<small>%</small>'}</div>
+        </div>
+        <div class="ring-wrap" aria-hidden="true">
+          <svg viewBox="0 0 60 60">
+            <circle class="ring-bg" cx="30" cy="30" r="25"></circle>
+            <circle class="ring-tgt" cx="30" cy="30" r="25" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${planOff.toFixed(1)}"></circle>
+            <circle class="ring-act" cx="30" cy="30" r="25" style="stroke:${ringColor}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${actOff.toFixed(1)}"></circle>
+          </svg>
+          <div class="ring-txt">${act==null?'–':Math.round(actPct)+'%'}</div>
+        </div>
+      </div>
+      <div class="kpi-sub"><span>เป้าหมาย <b>${fmt(plan)}%</b></span> ${diffChip}</div>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-top">
+        <div>
+          <div class="kpi-lbl">กิจกรรมย่อยที่เสร็จสิ้น</div>
+          <div class="kpi-val">${doneCnt}<small>/ ${totalSubs} รายการ</small></div>
+        </div>
+        <div class="kpi-ico b">✓</div>
+      </div>
+      <div class="segbar" title="เสร็จสิ้น ${doneCnt} · กำลังทำ ${doingCnt} · ยังไม่เริ่ม ${notCnt}">
+        <i class="sg-done" style="width:${(doneCnt/totalSubs*100).toFixed(1)}%"></i>
+        <i class="sg-doing" style="width:${(doingCnt/totalSubs*100).toFixed(1)}%"></i>
+        <i class="sg-not" style="width:${(notCnt/totalSubs*100).toFixed(1)}%"></i>
+      </div>
+      <div class="kpi-sub"><span>กำลังทำ <b>${doingCnt}</b></span> · <span>รอเริ่ม/รอผล <b>${notCnt}</b></span></div>
+    </div>
+
+    <div class="kpi ${lates.length?'clickable':''}" ${lates.length?'onclick="jumpToLate()" title="คลิกเพื่อกรองดูกิจกรรมที่ล่าช้า"':''}>
+      <div class="kpi-top">
+        <div>
+          <div class="kpi-lbl">กิจกรรมที่ล่าช้ากว่าแผน</div>
+          <div class="kpi-val" style="color:${lates.length?'var(--red)':'var(--green)'}">${lates.length}<small>รายการ</small></div>
+        </div>
+        <div class="kpi-ico ${lateCls}">${lates.length?'!':'✓'}</div>
+      </div>
+      <div class="kpi-sub">${lates.length
+        ? `<span style="color:var(--red);font-weight:700">คลิกเพื่อดูรายละเอียด (${lates.map(x=>x.c).join(', ')})</span>`
+        : '<span>ทุกกิจกรรมที่ถึงกำหนดดำเนินการแล้วเสร็จตามแผน</span>'}</div>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-top">
+        <div>
+          <div class="kpi-lbl">กำหนดแล้วเสร็จถัดไป (Milestone)</div>
+          <div class="kpi-val" style="font-size:1.35rem;margin-top:8px">${msTitle}</div>
+        </div>
+        <div class="kpi-ico a">⚑</div>
+      </div>
+      <div class="ms-pills">${msPills || '<span style="font-size:.76rem;color:var(--green);font-weight:700">✓ ดำเนินงานครบทั้ง 14 กิจกรรม</span>'}</div>
+    </div>
+  `;
+
+  // Update header as-of badge
+  const asof=document.getElementById('asofBadge');
+  if(asof){
+    asof.textContent=hasActual && lastActMonth>=0
+      ? `อัปเดตผลงานจริงถึง ${mLabel(lastActMonth)}`
+      : 'แสดงเฉพาะแผน (ยังไม่พบข้อมูลผลจริง)';
+  }
+
+  // Monthly Summary Banner
+  const sumText=MSUM[curM]||'';
+  const sumEl=document.getElementById('summaryBanner');
+  if(sumText){
+    document.getElementById('summaryTag').textContent=`สรุปภาพรวม ${mShort(curM)}`;
+    document.getElementById('summaryText').innerHTML=esc(sumText);
+    sumEl.classList.add('show');
+  }else{
+    sumEl.classList.remove('show');
+  }
+
+  // Late Banner
+  const lb=document.getElementById('lateBanner');
+  if(lates.length){
+    document.getElementById('lateHead').textContent=`⚠ พบกิจกรรมย่อยที่เลยกำหนดแล้วยังไม่ครบ 100% จำนวน ${lates.length} รายการ (ณ ${mLabel(curM)})`;
+    document.getElementById('lateItems').innerHTML=lates.map(l=>
+      `<span class="late-chip mcell" data-sub="${l.c}" data-m="${curM}"><b>${l.c}</b> ${esc(l.nm.slice(0,48))}${l.nm.length>48?'…':''} · ผลจริง <b>${fmt(l.acc)}%</b> (ครบ ${l.dueLabel})</span>`
+    ).join('');
+    lb.classList.add('show');
+  }else{
+    lb.classList.remove('show');
+  }
+}
+
+/* ================= Layer 2: Interactive S-Curve & Category Chart ================= */
+function chartColors(){
+  const dark=isDark();
+  return {
+    text: dark?'#CBD2F0':'#4A5070',
+    grid: dark?'rgba(255,255,255,0.08)':'rgba(30,36,96,0.07)',
+    guide: dark?'rgba(139,157,255,0.45)':'rgba(79,91,213,0.35)',
+    guideBg: dark?'rgba(139,157,255,0.08)':'rgba(79,91,213,0.06)',
+    plan: dark?'#F3C26E':'#B7791F',
+    act: dark?'#34D399':'#148549',
+    actFillTop: dark?'rgba(52,211,153,0.28)':'rgba(20,133,73,0.18)',
+    actFillBot: dark?'rgba(52,211,153,0.01)':'rgba(20,133,73,0.01)',
+    tooltipBg: dark?'#1A1F3F':'#161A36'
+  };
+}
+
+const activeMonthPlugin={
+  id:'activeMonth',
+  beforeDatasetsDraw(chart){
+    if(curM==null||!chart.scales.x||!chart.scales.y)return;
+    const {ctx,scales:{x,y},chartArea}=chart;
+    const px=x.getPixelForValue(curM);
+    if(!isFinite(px))return;
+    const col=chartColors();
+    ctx.save();
+    // Subtle vertical highlight column
+    const bw=Math.max(24,(chartArea.right-chartArea.left)/NM*0.75);
+    ctx.fillStyle=col.guideBg;
+    ctx.fillRect(px-bw/2,chartArea.top,bw,chartArea.bottom-chartArea.top);
+    // Dashed vertical line
+    ctx.beginPath();
+    ctx.setLineDash([4,4]);
+    ctx.strokeStyle=col.guide;
+    ctx.lineWidth=1.5;
+    ctx.moveTo(px,chartArea.top);
+    ctx.lineTo(px,chartArea.bottom);
+    ctx.stroke();
+    ctx.restore();
+  },
   afterDraw(chart){
     if(curM==null||!chart.scales.x||!chart.scales.y)return;
-    const ctx=chart.ctx, t=(Math.sin(Date.now()/280)+1)/2;   // 0..1 จังหวะกระพริบ
-    const ds=chart.data.datasets;
+    const ctx=chart.ctx, reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const t=reduce?0.5:(Math.sin(Date.now()/320)+1)/2;
+    const ds=chart.data.datasets, col=chartColors();
     function pulse(meta,val,color){
       if(val==null||!meta)return;
       const p=meta.data[curM]; if(!p||!isFinite(p.x)||!isFinite(p.y))return;
-      ctx.beginPath();ctx.arc(p.x,p.y,6+7*t,0,6.2832);        // วงรัศมีขยาย+จาง (เรืองแสง)
-      ctx.globalAlpha=0.45*(1-t);ctx.fillStyle=color;ctx.fill();
-      ctx.beginPath();ctx.arc(p.x,p.y,4.5,0,6.2832);          // จุดทึบกระพริบ
-      ctx.globalAlpha=0.30+0.70*t;ctx.fillStyle=color;ctx.fill();
+      if(!reduce){
+        ctx.beginPath();ctx.arc(p.x,p.y,6+7*t,0,Math.PI*2);
+        ctx.globalAlpha=0.38*(1-t);ctx.fillStyle=color;ctx.fill();
+      }
+      ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);
+      ctx.globalAlpha=1;ctx.fillStyle=color;ctx.fill();
+      ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,Math.PI*2);
+      ctx.fillStyle='#fff';ctx.fill();
     }
     ctx.save();
-    pulse(chart.getDatasetMeta(0),ds[0].data[curM],'#B7791F');   // จุดเป้าหมาย (แผน)
-    pulse(chart.getDatasetMeta(1),ds[1].data[curM],'#178A4C');   // จุดผลทำงานจริง
+    pulse(chart.getDatasetMeta(0),ds[0].data[curM],col.plan);
+    pulse(chart.getDatasetMeta(1),ds[1].data[curM],col.act);
     ctx.restore();
   }
 };
+
 let blinkRAF=null;
 function startBlink(){
-  if(blinkRAF)return; let last=0;
-  const loop=ts=>{ if(scurveChart&&(ts-last>45)){last=ts;try{scurveChart.draw();}catch(e){}} blinkRAF=requestAnimationFrame(loop); };
+  if(blinkRAF || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let last=0;
+  const loop=ts=>{
+    if(!document.hidden && scurveChart && (ts-last>55)){
+      last=ts;
+      try{scurveChart.draw();}catch(e){}
+    }
+    blinkRAF=requestAnimationFrame(loop);
+  };
   blinkRAF=requestAnimationFrame(loop);
 }
+
 function renderScurve(){
   const labels=MONTHS.map((_,i)=>mShort(i));
-  const plan=MONTHS.map((_,i)=>Math.round(overall(i,false)*100)/100);
-  // เดือนสุดท้ายที่มี "ผลจริง" รายงานจริง (ไม่นับค่าที่ถูก carry-forward)
-  let lastAct=-1;
-  for(const a of ACTIVITIES){const rec=ACTUAL[a.id]||{}; for(let j=0;j<NM;j++){ if(rec[j]&&rec[j].v!=null&&j>lastAct)lastAct=j; }}
-  const act=MONTHS.map((_,i)=>{ if(!hasActual||i>lastAct)return null;   // ไม่แสดงผลจริงในเดือนที่ยังมาไม่ถึง
-    const v=overall(i,true); return v==null?null:Math.round(v*100)/100;});
+  const plan=MONTHS.map((_,i)=>overall(i,false));
+  const act=MONTHS.map((_,i)=>{
+    if(!hasActual||i>lastActMonth)return null;
+    return overall(i,true);
+  });
+  const col=chartColors();
+  const canvas=document.getElementById('scurve');
+  const ctx=canvas.getContext('2d');
+  const grad=ctx.createLinearGradient(0,0,0,340);
+  grad.addColorStop(0,col.actFillTop);
+  grad.addColorStop(1,col.actFillBot);
+
   if(scurveChart)scurveChart.destroy();
-  scurveChart=new Chart(document.getElementById('scurve'),{type:'line',plugins:[blinkMonthPlugin],
-   data:{labels,datasets:[
-    {label:'เป้าหมายสะสม (แผน)',data:plan,borderColor:'#B7791F',borderDash:[6,4],pointRadius:3,pointBackgroundColor:'#B7791F',tension:.3,fill:false},
-    {label:'ผลงานสะสม (จริง)',data:act,borderColor:'#178A4C',backgroundColor:'rgba(23,138,76,.10)',pointRadius:4,pointBackgroundColor:'#178A4C',tension:.3,fill:true,spanGaps:false}]},
-   options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-    plugins:{legend:{labels:{font:{family:'Sarabun',size:12}}},
-     tooltip:{titleFont:{family:'Sarabun'},bodyFont:{family:'Sarabun'},callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y??'–'}%`}}},
-    scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%',font:{family:'Sarabun'}},grid:{color:'#eef1f5'}},
-     x:{ticks:{font:{family:'Sarabun',size:11},maxRotation:0,autoSkip:false},grid:{display:false}}}}});
+  scurveChart=new Chart(canvas,{
+    type:'line',
+    plugins:[activeMonthPlugin],
+    data:{
+      labels,
+      datasets:[
+        {label:'เป้าหมายสะสม (แผน)',data:plan,borderColor:col.plan,borderDash:[6,4],borderWidth:2.2,pointRadius:3,pointHoverRadius:6,pointBackgroundColor:col.plan,tension:.3,fill:false},
+        {label:'ผลงานสะสม (จริง)',data:act,borderColor:col.act,backgroundColor:grad,borderWidth:2.8,pointRadius:4,pointHoverRadius:7,pointBackgroundColor:col.act,tension:.3,fill:true,spanGaps:false}
+      ]
+    },
+    options:{
+      maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      onClick:(evt,els,chart)=>{
+        const pts=chart.getElementsAtEventForMode(evt,'index',{intersect:false},true);
+        if(pts.length){
+          const idx=pts[0].index;
+          if(idx>=0&&idx<NM&&idx!==curM){
+            curM=idx;
+            document.getElementById('monthSel').value=idx;
+            renderAll();
+          }
+        }
+      },
+      onHover:(evt,els,chart)=>{
+        chart.canvas.style.cursor=els.length?'pointer':'default';
+      },
+      plugins:{
+        legend:{labels:{color:col.text,usePointStyle:true,boxWidth:8,font:{family:'Sarabun',size:12,weight:'600'}}},
+        tooltip:{
+          backgroundColor:col.tooltipBg,titleColor:'#fff',bodyColor:'#E7E9FA',padding:11,cornerRadius:10,
+          titleFont:{family:'Sarabun',size:13,weight:'700'},bodyFont:{family:'Sarabun',size:12},
+          callbacks:{
+            label:c=>` ${c.dataset.label}: ${c.parsed.y==null?'ยังไม่รายงาน':fmt(c.parsed.y)+'%'}`
+          }
+        }
+      },
+      scales:{
+        y:{min:0,max:100,ticks:{color:col.text,callback:v=>v+'%',font:{family:'Sarabun',size:11}},grid:{color:col.grid}},
+        x:{ticks:{color:col.text,font:{family:'Sarabun',size:11,weight:'600'},maxRotation:0,autoSkip:false},grid:{display:false}}
+      }
+    }
+  });
 }
 
-function ganttHTML(a){
+function renderCatChart(){
+  const col=chartColors();
+  const labels=ACTIVITIES.map(a=>`${a.short} (${a.w}%)`);
+  const plans=ACTIVITIES.map(a=>planAt(a,curM));
+  const acts=ACTIVITIES.map(a=>actualAt(a.id,curM)??0);
+  const actColors=ACTIVITIES.map(a=>{
+    const s=status(a,curM);
+    if(s.cls==='r')return isDark()?'#F88780':'#BA3333';
+    if(s.cls==='a')return isDark()?'#F3C26E':'#D18B1A';
+    return col.act;
+  });
+
+  if(catChart)catChart.destroy();
+  catChart=new Chart(document.getElementById('catChart'),{
+    type:'bar',
+    data:{
+      labels,
+      datasets:[
+        {label:'เป้าหมาย %',data:plans,backgroundColor:isDark()?'rgba(243,194,110,0.45)':'rgba(183,121,31,0.32)',borderColor:col.plan,borderWidth:1.5,borderRadius:6,barPercentage:.78,categoryPercentage:.72},
+        {label:'ผลงานจริง %',data:acts,backgroundColor:actColors,borderRadius:6,barPercentage:.78,categoryPercentage:.72}
+      ]
+    },
+    options:{
+      indexAxis:'y',
+      maintainAspectRatio:false,
+      onClick:(evt,els)=>{
+        if(els.length){
+          const a=ACTIVITIES[els[0].index];
+          if(a) focusCategory(a.id);
+        }
+      },
+      onHover:(evt,els,chart)=>{chart.canvas.style.cursor=els.length?'pointer':'default';},
+      plugins:{
+        legend:{labels:{color:col.text,usePointStyle:true,boxWidth:8,font:{family:'Sarabun',size:11,weight:'600'}}},
+        tooltip:{
+          backgroundColor:col.tooltipBg,titleColor:'#fff',bodyColor:'#E7E9FA',padding:10,cornerRadius:10,
+          titleFont:{family:'Sarabun',size:12,weight:'700'},bodyFont:{family:'Sarabun',size:12},
+          callbacks:{label:c=>` ${c.dataset.label}: ${fmt(c.parsed.x)}%`}
+        }
+      },
+      scales:{
+        x:{min:0,max:100,ticks:{color:col.text,stepSize:25,callback:v=>v+'%',font:{family:'Sarabun',size:10}},grid:{color:col.grid}},
+        y:{ticks:{color:col.text,font:{family:'Sarabun',size:11,weight:'600'}},grid:{display:false}}
+      }
+    }
+  });
+}
+
+/* ================= Layer 3: Table & Visual Heatmap Gantt ================= */
+function subMatchesFilter(sub){
+  if(filterOwner!=='all' && !sub.o.includes(filterOwner)) return false;
+  if(filterStatus==='all') return true;
+  const st=subStatusAt(sub.c,curM);
+  if(filterStatus==='done') return st===WS_DONE;
+  if(filterStatus==='doing') return st===WS_DOING;
+  if(filterStatus==='late') return isLateSub(sub,curM);
+  return true;
+}
+
+function ganttHTML(a, subs){
   const done=a.subs.filter(sub=>subStatusAt(sub.c,curM)===WS_DONE).length;
-  const cnt=` · เสร็จสิ้น ${done}/${a.subs.length} รายการ ณ ${MONTHS[curM].a} ${MONTHS[curM].y}`;
-  let h=`<div class="gtitle">กิจกรรมย่อย ผู้รับผิดชอบ และความก้าวหน้ารายเดือน${cnt} · แต่ละช่อง <b style="color:#946115">บน</b>=เป้าหมาย% <b style="color:#178A4C">ล่าง</b>=ผลจริง% · <span style="color:var(--red)">แถวขีดแดง=ล่าช้ากว่าแผน</span> · คลิกช่องดูรายละเอียด</div><table class="gantt">`;
-  h+='<tr><th class="gname"></th>';
-  for(let i=0;i<NM;i++)h+=`<th${i===curM?' style="color:var(--navy);font-weight:700"':''}>${MONTHS[i].a}</th>`;
-  h+='<th style="width:120px">สถานะ</th></tr>';
-  // แถวผลการดำเนินงานรายเดือนของหมวดหลัก
+  let h=`<div class="gtitle"><span>กิจกรรมย่อยในหมวด ${a.id} · เสร็จสิ้น ${done}/${a.subs.length} รายการ ณ ${mLabel(curM)}</span><span>คลิกช่องเดือนเพื่อดูรายละเอียด</span></div>`;
+  h+='<table class="gantt"><tr><th class="gname">กิจกรรมย่อย / ผู้รับผิดชอบ</th>';
+  for(let i=0;i<NM;i++) h+=`<th class="${i===curM?'cur-col':''}">${MONTHS[i].a}</th>`;
+  h+='<th style="width:128px">สถานะ</th></tr>';
+
   const rec=ACTUAL[a.id]||{};
   if(Object.keys(rec).length){
-    h+=`<tr style="background:var(--orange-soft)"><td class="gname" style="font-weight:700">ผลการดำเนินงานรายเดือน (% สะสม)</td>`;
-    for(let i=0;i<NM;i++){const e=rec[i];
+    h+=`<tr style="background:var(--orange-soft)"><td class="gname" style="font-weight:700">ผลการดำเนินงานรวมของหมวด (% สะสม)</td>`;
+    for(let i=0;i<NM;i++){
+      const e=rec[i];
       if(e&&(e.v!=null||e.d))
-        h+=`<td><div class="mcell mv ${e.d?'hasd':''}" data-id="${a.id}" data-m="${i}" title="คลิกดูรายละเอียด">${e.v!=null?fmt(e.v):'•'}</div></td>`;
-      else h+='<td></td>';}
+        h+=`<td class="${i===curM?'cur-col':''}"><div class="mcell mv ${e.d?'hasd':''}" data-id="${a.id}" data-m="${i}" title="คลิกดูรายละเอียด">${e.v!=null?fmt(e.v):'•'}</div></td>`;
+      else h+=`<td class="${i===curM?'cur-col':''}"></td>`;
+    }
     h+='<td></td></tr>';
   }
-  for(const sub of a.subs){
-    h+=`<tr${isLateSub(sub,curM)?' class="late-row"':''}><td class="gname"><b>${sub.c}</b> ${sub.n}<div><span class="owner">ผู้รับผิดชอบ: ${sub.o}</span></div></td>`;
+
+  for(const sub of subs){
+    const late=isLateSub(sub,curM);
+    h+=`<tr${late?' class="late-row"':''}><td class="gname"><b>${sub.c}</b> ${sub.n}<div><span class="owner">${sub.o.replace(/\n/g,' · ')}</span></div></td>`;
     for(let i=0;i<NM;i++){
       const tgt=sub.target[i], act=(SUBM[sub.c]||{})[i];
       const hasAny=tgt!=null||act!=null;
-      h+=`<td><div class="msub ${i===curM?'now':''} ${hasAny?'mcell gd':''}"${hasAny?` data-sub="${sub.c}" data-m="${i}" title="คลิกดูรายละเอียด"`:''}><span class="t">${tgt!=null?fmt(tgt):'–'}</span><span class="a">${act!=null?fmt(act):'–'}</span></div></td>`;
+      let stCls='st-empty';
+      if(hasAny){
+        if(act!=null && act>=100) stCls='st-done';
+        else if(tgt===100 && i<=curM && (act==null||act<100)) stCls='st-late';
+        else if(act!=null && act>0) stCls='st-doing';
+        else if(tgt!=null) stCls='st-plan';
+      }
+      h+=`<td class="${i===curM?'cur-col':''}"><div class="msub ${stCls} ${i===curM?'now':''} ${hasAny?'mcell gd':''}"${hasAny?` data-sub="${sub.c}" data-m="${i}" title="คลิกดูรายละเอียด"`:''}><span class="t">${tgt!=null?fmt(tgt):'–'}</span><span class="a">${act!=null?fmt(act):'–'}</span></div></td>`;
     }
     h+=`<td style="text-align:center">${wsChip(subStatusAt(sub.c,curM))}</td></tr>`;
   }
   h+='</table>';
   const note=lastInfo(a.id,curM,'note'), issue=lastInfo(a.id,curM,'issue');
-  if(note)h+=`<div class="note"><b>ความคืบหน้า:</b> ${note}</div>`;
-  if(issue)h+=`<div class="issue"><b>ปัญหา/แนวทางแก้ไข:</b> ${issue}</div>`;
+  if(note)h+=`<div class="note"><b>ความคืบหน้า:</b> ${esc(note)}</div>`;
+  if(issue)h+=`<div class="issue"><b>ปัญหา/แนวทางแก้ไข:</b> ${esc(issue)}</div>`;
   return `<div class="subwrap">${h}</div>`;
 }
 
 function renderTable(){
-  const tb=document.getElementById('actbody'); tb.innerHTML='';
+  const tb=document.getElementById('actbody');
+  tb.innerHTML='';
+  const filtering=filterStatus!=='all'||filterOwner!=='all';
+  let shownCats=0;
+
   for(const a of ACTIVITIES){
+    const matchedSubs=a.subs.filter(subMatchesFilter);
+    if(filtering && !matchedSubs.length) continue;
+    shownCats++;
+
     const t=planAt(a,curM), v=actualAt(a.id,curM), s=status(a,curM);
     const pct=v??0;
-    const tr=document.createElement('tr'); tr.className='main';
+    const isOpen=filtering || expandedIds.has(a.id);
+    const doneInCat=a.subs.filter(sub=>subStatusAt(sub.c,curM)===WS_DONE).length;
+
+    const tr=document.createElement('tr');
+    tr.className='main'+(isOpen?' open':'');
+    tr.dataset.cat=a.id;
+    tr.tabIndex=0;
+    const barColor=s.cls==='r'?'var(--red)':s.cls==='a'?'var(--amber)':'linear-gradient(90deg,var(--green),var(--green-bright))';
     tr.innerHTML=`
-      <td class="name"><div class="nm"><span class="caret">▶</span><div><b>${a.id}.</b> ${a.name}</div></div></td>
+      <td class="name">
+        <div class="nm">
+          <span class="caret">▶</span>
+          <div><b>${a.id}. ${a.name}</b><span class="sub-cnt">${a.subs.length} กิจกรรมย่อย · เสร็จสิ้น ${doneInCat}/${a.subs.length}</span></div>
+        </div>
+      </td>
       <td><span class="wchip">${a.w}%</span></td>
-      <td>${fmt(t)}%</td><td>${v==null?'–':fmt(v)+'%'}</td>
-      <td><div class="pcell"><div class="pbar"><i style="width:${Math.min(pct,100)}%;background:${s.cls==='r'?'var(--red)':s.cls==='a'?'var(--amber)':'var(--blue)'}"></i></div><span>${v==null?'':fmt(v)+'%'}</span></div></td>
+      <td>${fmt(t)}%</td>
+      <td><b>${v==null?'–':fmt(v)+'%'}</b></td>
+      <td><div class="pcell"><div class="pbar"><i style="width:${Math.min(pct,100)}%;background:${barColor}"></i></div><span>${v==null?'–':fmt(v)+'%'}</span></div></td>
       <td><span class="chip ${s.cls}">${s.txt}</span></td>
       <td>${wsChip(workStatus(a.id,curM))}</td>`;
-    const trs=document.createElement('tr'); trs.className='sub'; trs.style.display='none';
-    trs.innerHTML=`<td colspan="7">${ganttHTML(a)}</td>`;
-    tr.addEventListener('click',()=>{const open=trs.style.display!=='none';
-      trs.style.display=open?'none':''; tr.classList.toggle('open',!open);});
+
+    const trs=document.createElement('tr');
+    trs.className='sub';
+    trs.style.display=isOpen?'':'none';
+    trs.innerHTML=`<td colspan="7">${ganttHTML(a, filtering?matchedSubs:a.subs)}</td>`;
+
+    const toggleRow=()=>{
+      const open=trs.style.display!=='none';
+      trs.style.display=open?'none':'';
+      tr.classList.toggle('open',!open);
+      if(open) expandedIds.delete(a.id); else expandedIds.add(a.id);
+      syncExpandBtn();
+    };
+    tr.addEventListener('click',toggleRow);
+    tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleRow();}});
     tb.appendChild(tr); tb.appendChild(trs);
+  }
+
+  if(!shownCats){
+    tb.innerHTML=`<tr><td colspan="7" class="empty-msg">ไม่พบกิจกรรมที่ตรงกับเงื่อนไขการกรอง ณ เดือน ${mLabel(curM)}</td></tr>`;
+  }
+  syncExpandBtn();
+}
+
+function syncExpandBtn(){
+  const btn=document.getElementById('expandAllBtn');
+  if(!btn)return;
+  const allOpen=expandedIds.size>=ACTIVITIES.length;
+  btn.textContent=allOpen?'พับทั้งหมด':'กางทั้งหมด';
+}
+
+function focusCategory(id){
+  expandedIds.add(id);
+  renderTable();
+  const row=document.querySelector(`tr.main[data-cat="${id}"]`);
+  if(row){
+    row.scrollIntoView({behavior:'smooth',block:'center'});
+    row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash');
   }
 }
 
-/* ===== ตรวจจับกิจกรรมย่อยที่ล่าช้ากว่าแผน ===== */
-function dueMonthIdx(sub){return sub.target.findIndex(v=>v===100);} // เดือนแรกที่เป้าหมายถึง 100% = ครบกำหนด
-function isLateSub(sub,m){if(!hasActual)return false; const t=sub.target[m]; if(t!==100)return false; const v=subActualAt(sub.c,m); return v==null||v<100;}
-function lateSubs(m){const out=[];for(const a of ACTIVITIES)for(const sub of a.subs){if(isLateSub(sub,m)){const due=dueMonthIdx(sub); const v=subActualAt(sub.c,m); out.push({aid:a.id,c:sub.c,nm:sub.n,due,dueLabel:sub.due,acc:v==null?0:v,months:m-due});}}return out;}
-function renderAll(){renderScurve();renderTable();}
+function jumpToLate(){
+  filterStatus='late';
+  document.querySelectorAll('#statusFilter .f-btn').forEach(b=>b.classList.toggle('active',b.dataset.f==='late'));
+  renderTable();
+  document.getElementById('planCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
 
-/* ---- Popup รายละเอียดรายเดือน ---- */
-const esc=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>');
+function renderAll(){
+  renderKPIs();
+  renderScurve();
+  renderCatChart();
+  renderTable();
+}
+
+/* ================= Modal ================= */
 function bindModal(){
   const bg=document.getElementById('modalBg');
   bg.addEventListener('click',e=>{if(e.target===bg)bg.style.display='none';});
@@ -629,23 +1200,66 @@ function bindModal(){
       let ent=null; for(const a of ACTIVITIES){const f=a.subs.find(x=>x.c===sid); if(f){ent=f;break;}}
       title=ent?(ent.c+' '+ent.n):('กิจกรรมย่อย '+sid);
       const tgt=ent?ent.target[m]:null, act=(SUBM[sid]||{})[m];
-      body=`<div style="display:flex;gap:8px;flex-wrap:wrap">`
-          +`<div class="mpct" style="background:#FBF0DA;color:#946115;border-color:#efd9a6">เป้าหมาย ${tgt!=null?fmt(tgt)+'%':'ยังไม่ถึงกำหนด'}</div>`
-          +`<div class="mpct" style="background:#E1F5EA;color:#147C44;border-color:#bfe6cf">ผลจริง ${act!=null?fmt(act)+'%':'ยังไม่รายงาน'}</div></div>`
-          +(ent&&ent.output?`<div style="margin-top:10px"><b>ผลผลิต:</b> ${esc(String(ent.output))}</div>`:'')
-          +(ent&&ent.due?`<div style="margin-top:6px"><b>กำหนดเวลาแล้วเสร็จ:</b> ${esc(String(ent.due))}</div>`:'')
-          +(ent&&ent.o?`<div style="margin-top:6px"><b>ผู้รับผิดชอบ:</b> ${esc(String(ent.o))}</div>`:'');
+      const isLate=tgt===100 && m<=curM && (act==null||act<100);
+      body=`<div class="md-metrics">`
+          +`<span class="mpct tgt">เป้าหมาย: ${tgt!=null?fmt(tgt)+'%':'ยังไม่ถึงกำหนด'}</span>`
+          +`<span class="mpct ${isLate?'late':'act'}">ผลจริง: ${act!=null?fmt(act)+'%':'ยังไม่รายงาน'}</span>`
+          +(ent?`<span class="mpct neu">น้ำหนัก ${ent.w}%</span>`:'')
+          +`</div>`
+          +(ent&&ent.output?`<div class="md-field"><b>ผลผลิต (Deliverable)</b>${esc(String(ent.output))}</div>`:'')
+          +(ent&&ent.due?`<div class="md-field"><b>กำหนดเวลาแล้วเสร็จ</b>${esc(String(ent.due))}</div>`:'')
+          +(ent&&ent.o?`<div class="md-field"><b>ผู้รับผิดชอบ</b>${esc(String(ent.o))}</div>`:'');
     }else{
       const id=parseInt(t.dataset.id), a=ACTIVITIES.find(x=>x.id===id);
       title=`${id}. ${a?a.name:''}`;
       const e2=(ACTUAL[id]||{})[m]||{};
-      body=(e2.v!=null?`<div class="mpct">ผลงานสะสม ${fmt(e2.v)}%</div><br>`:'')
-          +(e2.d?esc(e2.d):'<i>ไม่มีรายละเอียดเพิ่มเติม</i>');
+      body=`<div class="md-metrics">`
+          +(e2.v!=null?`<span class="mpct act">ผลงานสะสม ${fmt(e2.v)}%</span>`:'')
+          +`<span class="mpct tgt">เป้าหมาย ${fmt(planAt(a,m))}%</span></div>`
+          +(e2.d?`<div class="md-field"><b>รายละเอียดเพิ่มเติม</b>${esc(e2.d)}</div>`:`<div class="md-field"><i>ไม่มีรายละเอียดเพิ่มเติมในเดือนนี้</i></div>`);
     }
     document.getElementById('mdTitle').textContent=title;
-    document.getElementById('mdMonth').textContent=`เดือน ${mLabel(m)}`;
+    document.getElementById('mdMonth').textContent=`ข้อมูลประจำเดือน ${mLabel(m)}`;
     document.getElementById('mdBody').innerHTML=body;
-    document.getElementById('modalBg').style.display='flex';
+    bg.style.display='flex';
+  });
+}
+
+/* ================= Controls & Init ================= */
+function bindControls(){
+  // Theme toggle (re-renders charts to adapt colors!)
+  const KEY='ic-dashboard-theme';
+  const t=document.getElementById('themeToggle');
+  if(t){
+    t.checked=isDark();
+    t.addEventListener('change',()=>{
+      if(t.checked){document.documentElement.setAttribute('data-theme','dark');try{localStorage.setItem(KEY,'dark');}catch(e){}}
+      else{document.documentElement.removeAttribute('data-theme');try{localStorage.setItem(KEY,'light');}catch(e){}}
+      renderScurve();
+      renderCatChart();
+    });
+  }
+
+  // Status filter pills
+  document.querySelectorAll('#statusFilter .f-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      filterStatus=btn.dataset.f;
+      document.querySelectorAll('#statusFilter .f-btn').forEach(b=>b.classList.toggle('active',b===btn));
+      renderTable();
+    });
+  });
+
+  // Owner filter
+  document.getElementById('ownerFilter').addEventListener('change',e=>{
+    filterOwner=e.target.value;
+    renderTable();
+  });
+
+  // Expand / collapse all
+  document.getElementById('expandAllBtn').addEventListener('click',()=>{
+    if(expandedIds.size>=ACTIVITIES.length) expandedIds.clear();
+    else ACTIVITIES.forEach(a=>expandedIds.add(a.id));
+    renderTable();
   });
 }
 
@@ -653,14 +1267,17 @@ function init(){
   buildPlans();
   const sel=document.getElementById('monthSel');
   MONTHS.forEach((_,i)=>{const o=document.createElement('option');o.value=i;o.textContent=mLabel(i);sel.appendChild(o);});
-  // เดือนเริ่มต้น: เดือนล่าสุดที่มีผลงานจริง > เดือนปัจจุบัน > เดือนสุดท้าย
-  let def=null;
-  for(let i=NM-1;i>=0;i--){for(const a of ACTIVITIES){if(ACTUAL[a.id]&&ACTUAL[a.id][i]&&ACTUAL[a.id][i].v!=null){def=i;break;}}if(def!=null)break;}
-  if(def==null){const now=new Date(); const be=now.getFullYear()+543, mo=now.getMonth()+1;
+
+  let def=lastActMonth>=0?lastActMonth:null;
+  if(def==null){
+    const now=new Date(), be=now.getFullYear()+543, mo=now.getMonth()+1;
     const idx=MONTHS.findIndex(x=>x.y===be&&THM[x.a]===mo);
-    def=idx>=0?idx:(be<2569?0:NM-1);}
+    def=idx>=0?idx:(be<2569?0:NM-1);
+  }
   curM=def; sel.value=def;
   sel.addEventListener('change',e=>{curM=parseInt(e.target.value);renderAll();});
+
+  bindControls();
   bindModal();
   renderAll();
   startBlink();
